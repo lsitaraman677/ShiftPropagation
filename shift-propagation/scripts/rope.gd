@@ -2,16 +2,16 @@
 class_name Rope
 extends Node2D
 
-var curpoints = PackedVector2Array()
-var prevpoints = PackedVector2Array()
-var paused = false
+var curpoints := PackedVector2Array()
+var prevpoints := PackedVector2Array()
+var paused := false
 
-var holding
-var anchoridx
-var startclickloc
-var startpos
+var holding: Node2D = null
+var anchoridx: int = 0
+var startclickloc: Vector2
+var startpos: Vector2
 
-@export var length: float = 200:
+@export var length: float = 200.0:
 	set(value):
 		length = value
 		_rebuild_preview()
@@ -21,44 +21,42 @@ var startpos
 		numpoints = max(2, value)
 		_rebuild_preview()
 
-var iters: int = 40
-var forcefact: float = 1e3
-var dampfact: float = 1e3
-var maxforce: float = 1e4
-var colcheckfreq = 10
+@export var iters: int = 30
+@export var colcheckfreq: int = 10
+@export var damping: float = 0.98
+## Controls how aggressively existing stretch is pulled back per frame (0.1 to 0.4).
+@export_range(0.05, 0.5, 0.01) var baumgarte: float = 0.1
 
-var ropewidth: float = 10:
+@export var ropewidth: float = 10.0:
 	set(value):
 		ropewidth = value
 		if query and query.shape:
 			query.shape.radius = ropewidth * 0.5
 		queue_redraw()
 
-var damping: float = 0.98
-var pullcheckportion: float = 1.0
-
-var endpointrad: float = 10:
+@export var endpointrad: float = 10.0:
 	set(value):
 		endpointrad = value
 		queue_redraw()
 
-var g
+var g: float
+var anchor1: Node2D
+var anchor2: Node2D
 
-var anchor1
-var anchor2
-
-var object1 = null:
+var object1: Node2D = null:
 	set(newval):
 		object1 = newval
 		updateexcludes()
-var object2 = null:
+
+var object2: Node2D = null:
 	set(newval):
 		object2 = newval
 		updateexcludes()
 
-var query
+var query: PhysicsShapeQueryParameters2D
 
-func _ready():
+
+func _ready() -> void:
 	g = ProjectSettings.get_setting("physics/2d/default_gravity")
 	
 	anchor1 = Node2D.new()
@@ -66,7 +64,7 @@ func _ready():
 	
 	_init_points()
 	
-	var circ = CircleShape2D.new()
+	var circ := CircleShape2D.new()
 	circ.radius = ropewidth * 0.5
 	query = PhysicsShapeQueryParameters2D.new()
 	query.shape = circ
@@ -79,137 +77,182 @@ func _ready():
 		set_process_input(false)
 		set_process(false)
 
-func _init_points():
+
+func _exit_tree() -> void:
+	if is_instance_valid(anchor1) and not anchor1.is_inside_tree():
+		anchor1.queue_free()
+	if is_instance_valid(anchor2) and not anchor2.is_inside_tree():
+		anchor2.queue_free()
+
+
+func _init_points() -> void:
 	curpoints.clear()
 	prevpoints.clear()
-	var loc = global_position
-	var seglen = length / (numpoints - 1)
-	var lastang = 0.0
+	var loc := global_position
+	var seglen := length / (numpoints - 1)
+	var lastang := 0.0
 	for i in range(numpoints):
 		curpoints.append(loc)
 		prevpoints.append(loc)
-		var ang = lastang + 2 * (randf() - 0.5) * 0.5 * PI
+		var ang := lastang + 2.0 * (randf() - 0.5) * 0.5 * PI
 		loc += Vector2(cos(ang), sin(ang)) * seglen
 		lastang = ang
 		
 	anchor1.global_position = curpoints[0]
-	anchor2.global_position = curpoints[len(curpoints) - 1]
+	anchor2.global_position = curpoints[curpoints.size() - 1]
 
-func _rebuild_preview():
+
+func _rebuild_preview() -> void:
 	if not is_node_ready():
 		return
 	_init_points()
 	queue_redraw()
-	
-func unpause():
+
+
+func unpause() -> void:
 	paused = false
-	
-func pause():
+
+
+func pause() -> void:
 	paused = true
 
-func _physics_process(dt):
-	
+
+func _physics_process(dt: float) -> void:
 	if Engine.is_editor_hint():
 		set_physics_process(false)
 		set_process_input(false)
 		set_process(false)
+		return
 		
 	if not paused:
-		var seglen = length / (numpoints - 1)
-		var before_update = curpoints.duplicate()
+		var n := curpoints.size()
+		var seglen := length / (n - 1)
+		var before_update := curpoints.duplicate()
 		
-		for i in range(len(curpoints)):
+		# 1. Verlet integration
+		for i in range(n):
 			curpoints[i] += (curpoints[i] - prevpoints[i]) * damping + Vector2(0, 1) * g * dt * dt
 		
-		var a1_pos = anchor1.global_position
-		var a2_pos = anchor2.global_position
+		var a1_pos := anchor1.global_position
+		var a2_pos := anchor2.global_position
 		curpoints[0] = a1_pos
-		curpoints[len(curpoints) - 1] = a2_pos
+		curpoints[n - 1] = a2_pos
 		
-		var space_state = get_world_2d().direct_space_state
+		var space_state := get_world_2d().direct_space_state
 		
+		# 2. Distance & collision constraints
 		for i in range(iters):
-			for j in range(len(curpoints) - 1):
-				var i1
-				var i2
+			for j in range(n - 1):
+				var i1: int
+				var i2: int
 				if i % 2 == 0:
 					i1 = j
 					i2 = i1 + 1
 				else:
-					i1 = len(curpoints) - j - 1
+					i1 = n - j - 1
 					i2 = i1 - 1
-				var p1 = curpoints[i1]
-				var p2 = curpoints[i2]
-				var diff = p2 - p1
-				var l = diff.length()
+				var p1 := curpoints[i1]
+				var p2 := curpoints[i2]
+				var diff := p2 - p1
+				var l := diff.length()
 				if l > seglen:
-					var nudge = (l - seglen) * 0.5
-					var unit = diff / l
+					var nudge := (l - seglen) * 0.5
+					var unit := diff / l
 					curpoints[i1] = p1 + unit * nudge
 					curpoints[i2] = p2 - unit * nudge
+					
 			curpoints[0] = a1_pos
-			curpoints[len(curpoints) - 1] = a2_pos
+			curpoints[n - 1] = a2_pos
+			
 			if (i % colcheckfreq == 0) or (i == iters - 1):
-				for j in range(1, len(curpoints) - 1):
+				for j in range(1, n - 1):
 					query.transform.origin = curpoints[j]
-					var contacts = space_state.collide_shape(query, 1)
+					var contacts := space_state.collide_shape(query, 1)
 					if contacts.size() >= 2:
 						curpoints[j] += contacts[1] - contacts[0]
 		
-		if object1 != null and object1 is RigidBody2D:
-			var curlength = 0
-			var numsegs = int((len(curpoints) - 1) * pullcheckportion)
-			if numsegs == 0:
-				numsegs = 1
-			for i in range(numsegs):
-				curlength += (curpoints[i + 1] - curpoints[i]).length()
-			var stretch = (curlength - numsegs * seglen) / (numsegs * seglen)
-			if stretch > 0:
-				var unit = (curpoints[1] - curpoints[0]).normalized()
-				var dot = unit.dot(get_point_vel(object1, curpoints[0]))
-				var force = forcefact * stretch - dampfact * dot
-				#if force > 0:
-				if abs(force) > maxforce:
-					force = sign(force) * maxforce
-				var forcevec = unit * force 
-				object1.apply_force(forcevec, curpoints[0] - object1.global_position)
+		# 3. Shared two-body effective-mass impulse constraint
+		_apply_rope_impulse(a1_pos, a2_pos, dt)
 		
-		if object2 != null and object2 is RigidBody2D:
-			var curlength = 0
-			var numsegs = int((len(curpoints) - 1) * pullcheckportion)
-			if numsegs == 0:
-				numsegs = 1
-			for i in range(len(curpoints) - numsegs - 1, len(curpoints) - 1):
-				curlength += (curpoints[i + 1] - curpoints[i]).length()
-			var stretch = (curlength - numsegs * seglen) / (numsegs * seglen)
-			if stretch > 0:
-				var unit = (curpoints[len(curpoints) - 2] - curpoints[len(curpoints) - 1]).normalized()
-				var dot = unit.dot(get_point_vel(object2, curpoints[len(curpoints) - 1]))
-				var force = forcefact * stretch - dampfact * dot
-				#if force > 0:
-				if abs(force) > maxforce:
-					force = sign(force) * maxforce
-				var forcevec = unit * force 
-				object2.apply_force(forcevec, curpoints[len(curpoints) - 1] - object2.global_position)
-			
 		prevpoints = before_update
 	
 	queue_redraw()
 
-func _draw():
+
+func _apply_rope_impulse(a1_pos: Vector2, a2_pos: Vector2, dt: float) -> void:
+	var rb1 := object1 as RigidBody2D
+	var rb2 := object2 as RigidBody2D
+	if rb1 == null and rb2 == null:
+		return
+
+	var n := curpoints.size()
+	var total_len := 0.0
+	for i in range(n - 1):
+		total_len += (curpoints[i + 1] - curpoints[i]).length()
+
+	var stretch_px := total_len - length
+	if stretch_px <= 5.0:
+		return
+
+	# Pull directions pointing inward along the rope from each anchor
+	var dir1 := (curpoints[1] - curpoints[0]).normalized()
+	var dir2 := (curpoints[n - 2] - curpoints[n - 1]).normalized()
+
+	var k1 := 0.0
+	var vel1 := 0.0
+	var r1 := Vector2.ZERO
+	if rb1 != null:
+		r1 = a1_pos - rb1.global_position
+		vel1 = get_point_vel(rb1, a1_pos).dot(dir1)
+		var inv_m1 := 1.0 / rb1.mass
+		var state1 := PhysicsServer2D.body_get_direct_state(rb1.get_rid())
+		var inv_i1 := state1.inverse_inertia if state1 != null else 0.0
+		var rcn1 := r1.cross(dir1)
+		k1 = inv_m1 + rcn1 * rcn1 * inv_i1
+
+	var k2 := 0.0
+	var vel2 := 0.0
+	var r2 := Vector2.ZERO
+	if rb2 != null:
+		r2 = a2_pos - rb2.global_position
+		vel2 = get_point_vel(rb2, a2_pos).dot(dir2)
+		var inv_m2 := 1.0 / rb2.mass
+		var state2 := PhysicsServer2D.body_get_direct_state(rb2.get_rid())
+		var inv_i2 := state2.inverse_inertia if state2 != null else 0.0
+		var rcn2 := r2.cross(dir2)
+		k2 = inv_m2 + rcn2 * rcn2 * inv_i2
+
+	var total_k := k1 + k2
+	if total_k <= 0.0:
+		return
+
+	var effective_mass := 1.0 / total_k
+	# Negative rel_vel means the two ends are separating along the rope
+	var rel_vel := vel1 + vel2
+	var bias := (baumgarte / dt) * stretch_px
+	var impulse_mag := (-rel_vel + bias) * effective_mass
+
+	if impulse_mag > 0.0:
+		if rb1 != null:
+			rb1.apply_impulse(dir1 * impulse_mag, r1)
+		if rb2 != null:
+			rb2.apply_impulse(dir2 * impulse_mag, r2)
+
+
+func _draw() -> void:
 	if curpoints.size() < 2:
 		return
 		
-	var localposes = PackedVector2Array()
+	var localposes := PackedVector2Array()
 	for p in curpoints:
 		localposes.append(to_local(p))
 
 	draw_circle(localposes[0], endpointrad, Color.WHITE)
-	draw_circle(localposes[len(curpoints) - 1], endpointrad, Color.WHITE)
-	
+	draw_circle(localposes[localposes.size() - 1], endpointrad, Color.WHITE)
 	draw_polyline(localposes, Color.WHITE, ropewidth, true)
-	
-func updateexcludes():
+
+
+func updateexcludes() -> void:
 	if query == null:
 		return
 	var arr: Array[RID] = []
@@ -219,17 +262,17 @@ func updateexcludes():
 		arr.append(object2.get_rid())
 	query.exclude = arr
 
-func get_point_vel(obj, pt):
-	var linvel = obj.linear_velocity
-	var angvel = obj.angular_velocity
-	var offset = pt - obj.global_position
-	return linvel + angvel * Vector2(-offset.y, offset.x)
-	
-func process_click(clickloc):
+
+func get_point_vel(obj: RigidBody2D, pt: Vector2) -> Vector2:
+	var offset := pt - obj.global_position
+	return obj.linear_velocity + obj.angular_velocity * Vector2(-offset.y, offset.x)
+
+
+func process_click(clickloc: Vector2) -> bool:
 	if (clickloc - anchor1.global_position).length() < endpointrad:
 		holding = anchor1
 		startpos = anchor1.global_position
-		var parent = anchor1.get_parent()
+		var parent := anchor1.get_parent()
 		if parent != null:
 			parent.remove_child(anchor1)
 		object1 = null
@@ -240,7 +283,7 @@ func process_click(clickloc):
 	elif (clickloc - anchor2.global_position).length() < endpointrad:
 		holding = anchor2
 		startpos = anchor2.global_position
-		var parent = anchor2.get_parent()
+		var parent := anchor2.get_parent()
 		if parent != null:
 			parent.remove_child(anchor2)
 		object2 = null
@@ -249,22 +292,30 @@ func process_click(clickloc):
 		anchoridx = 2
 		return true
 	return false
-	
-func mouseupdate(loc):
+
+
+func mouseupdate(loc: Vector2) -> void:
 	if holding != null:
 		holding.global_position = startpos + loc - startclickloc
-		
-func release():
-	var space_state = get_world_2d().direct_space_state
+
+
+func release() -> void:
+	if holding == null:
+		return
+	var space_state := get_world_2d().direct_space_state
+	query.transform.origin = holding.global_position
 	query.shape.radius = endpointrad
 	query.collide_with_bodies = true
 	query.collide_with_areas = false
-	query.transform.origin = holding.global_position
-	query.exclude = []
-	var results = space_state.intersect_shape(query)
-	if len(results) > 0:
-		var result = results[0].collider
-		var globalpos = holding.global_position
+	query.exclude = [] # Allow attaching both anchors to the same body if needed
+	var results := space_state.intersect_shape(query)
+	
+	# Restore rope collision radius
+	query.shape.radius = ropewidth * 0.5
+	
+	if results.size() > 0:
+		var result: Node2D = results[0].collider
+		var globalpos := holding.global_position
 		result.add_child(holding)
 		holding.global_position = globalpos
 		if anchoridx == 1:
@@ -274,8 +325,7 @@ func release():
 	else:
 		if anchoridx == 1:
 			object1 = null
-		if anchoridx == 2:
+		elif anchoridx == 2:
 			object2 = null
+		updateexcludes()
 	holding = null
-	query.shape.radius = ropewidth * 0.5
-	updateexcludes()

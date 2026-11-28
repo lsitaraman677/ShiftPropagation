@@ -2,7 +2,7 @@
 class_name Shifter
 extends Node2D
 
-const constt = 1e5
+const constt = 1e6
 const maxtime = 1.0
 var curt = 0.0
 var fact = 1.0
