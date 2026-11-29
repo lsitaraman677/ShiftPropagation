@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://c3506j03m4tru"]
 
-[ext_resource type="Script" uid="uid://cthcmje1bmdk2" path="res://scenes/pin.gd" id="1_7o8e5"]
+[ext_resource type="Script" uid="uid://cthcmje1bmdk2" path="res://scripts/pin.gd" id="1_7o8e5"]
 [ext_resource type="Script" uid="uid://bd5xmtrkx0nlp" path="res://scripts/drawpin.gd" id="1_nikp6"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7o8e5"]

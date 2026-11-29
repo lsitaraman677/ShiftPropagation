@@ -1,12 +1,15 @@
-[gd_scene load_steps=4 format=3 uid="uid://p5eq2of57vw3"]
+[gd_scene load_steps=6 format=3 uid="uid://p5eq2of57vw3"]
 
 [ext_resource type="Script" uid="uid://blrfdsvksug4j" path="res://scripts/shifter.gd" id="1_errlg"]
+[ext_resource type="Script" uid="uid://bd2v128rkyg7" path="res://scripts/test.gd" id="1_iyx0m"]
 [ext_resource type="Script" uid="uid://cjx88jgh8jrrr" path="res://scripts/rope.gd" id="2_bl13t"]
+[ext_resource type="PackedScene" uid="uid://cf1236gvaj36b" path="res://scenes/inventory.tscn" id="4_74lek"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_errlg"]
 size = Vector2(1234, 43)
 
 [node name="Test" type="Node2D"]
+script = ExtResource("1_iyx0m")
 
 [node name="Shifter" type="Node2D" parent="."]
 position = Vector2(576, 569)
@@ -29,7 +32,16 @@ offset_right = 617.0
 offset_bottom = 21.0
 
 [node name="Rope" type="Node2D" parent="."]
-position = Vector2(345, 479)
+position = Vector2(253, 349)
 script = ExtResource("2_bl13t")
 numpoints = 30
 metadata/_custom_type_script = "uid://cjx88jgh8jrrr"
+
+[node name="Inventory" parent="." instance=ExtResource("4_74lek")]
+position = Vector2(178, 268)
+nodename = "invend"
+rows = 3
+cols = 5
+
+[node name="invend" type="Node2D" parent="Inventory"]
+position = Vector2(778, 187)
