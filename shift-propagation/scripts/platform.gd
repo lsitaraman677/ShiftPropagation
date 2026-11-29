@@ -13,12 +13,20 @@ class_name Platform
 		height = val
 		update()
 
+var pivot
 var collisionshape
 var colorrect
+var rigidbody
+
+var startpos
+var startclick
+var startrot
+var piv
 
 func _ready():
 	
-	var rigidbody = RigidBody2D.new()
+	rigidbody = RigidBody2D.new()
+	rigidbody.freeze_mode = RigidBody2D.FREEZE_MODE_STATIC
 	var dummystatic = StaticBody2D.new()
 	add_child(rigidbody)
 	add_child(dummystatic)
@@ -28,22 +36,40 @@ func _ready():
 	colorrect = ColorRect.new()
 	colorrect.position = -0.5 * Vector2(width, height)
 	colorrect.size = Vector2(width, height)
+	var script = GDScript.new()
+	script.source_code = """
+extends ColorRect
+func _draw():
+	var height = get_parent().get_parent().height
+	draw_circle(size * 0.5, height * 0.25, Color.BLACK)
+	"""
+	script.reload()
+	colorrect.set_script(script)
 	rigidbody.add_child(collisionshape)
 	rigidbody.add_child(colorrect)
-	var pivot = PinJoint2D.new()
+	pivot = PinJoint2D.new()
 	pivot.node_a = rigidbody.get_path()
 	pivot.node_b = dummystatic.get_path()
 	add_child(pivot)
-	
+
 	queue_redraw()
+	
+	if Engine.is_editor_hint():
+		set_physics_process(false)
+		set_process_input(false)
+		set_process(false)
+	else:
+		set_physics_process(true)
+		set_process_input(true)
+		set_process(true)
 	
 func _process(dt):
 	if Engine.is_editor_hint():
+		set_physics_process(false)
+		set_process_input(false)
+		set_process(false)
 		return
-	queue_redraw()
-	
-func _draw():
-	draw_circle(Vector2.ZERO, height*0.25, Color.BLACK)
+	colorrect.queue_redraw()
 	
 func update():
 	if not is_node_ready():
@@ -55,4 +81,63 @@ func update():
 	
 	queue_redraw()
 	
+func process_click(clickloc):
+	if (clickloc - global_position).length() < width * 0.25:
+		startpos = global_position
+		startclick = clickloc
+		startrot = global_rotation
+		piv = false
+		rigidbody.freeze = true
+		return true
+	else:
+		if is_point_in_collision_shape(clickloc, collisionshape):
+			startpos = global_position
+			startclick = clickloc
+			startrot = global_rotation
+			piv = true
+			rigidbody.freeze = true
+			return true
+		else:
+			return false
+			
+func mouseupdate(loc):
+	if piv:
+		var curdiff = loc - global_position
+		var ang = atan2(curdiff.y, curdiff.x)
+		var startdiff = startclick - global_position
+		var initialang = atan2(startdiff.y, startdiff.x)
+		global_rotation = startrot + ang - initialang
+	else:
+		global_position = startpos + loc - startclick
 	
+func release():
+	startpos = null
+	startclick = null
+	startrot = null
+	
+func is_point_in_collision_shape(global_pt: Vector2, col_shape: CollisionShape2D) -> bool:
+	if col_shape.disabled or col_shape.shape == null:
+		return false
+
+	var parent := col_shape.get_parent()
+	if not (parent is CollisionObject2D):
+		return false
+
+	var space_state := col_shape.get_world_2d().direct_space_state
+	var query := PhysicsPointQueryParameters2D.new()
+	query.position = global_pt
+	query.collide_with_bodies = parent is PhysicsBody2D
+	query.collide_with_areas = parent is Area2D
+	query.collision_mask = parent.collision_layer
+
+	var hits := space_state.intersect_point(query)
+	for hit in hits:
+		if hit.collider == parent and hit.shape == col_shape.get_index():
+			return true
+	return false
+	
+func freeze():
+	rigidbody.freeze = true
+	
+func unfreeze():
+	rigidbody.freeze = false

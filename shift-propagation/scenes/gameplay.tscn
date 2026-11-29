@@ -5,12 +5,10 @@
 [ext_resource type="PackedScene" uid="uid://fkyifsa2v16m" path="res://scenes/box.tscn" id="3_l1v76"]
 [ext_resource type="Script" uid="uid://blrfdsvksug4j" path="res://scripts/shifter.gd" id="4_ct7aa"]
 [ext_resource type="Script" uid="uid://qnyx38i8kqa4" path="res://scripts/platform.gd" id="5_ocj2s"]
+[ext_resource type="PackedScene" uid="uid://c3506j03m4tru" path="res://scenes/pin.tscn" id="6_din8e"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ct7aa"]
 size = Vector2(1302.5, 65.5)
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_ct7aa"]
-radius = 28.160255
 
 [node name="Gameplay" type="Node2D"]
 script = ExtResource("1_00tan")
@@ -19,7 +17,12 @@ script = ExtResource("1_00tan")
 position = Vector2(496, 276)
 script = ExtResource("2_l1v76")
 length = 500.0
-colcheckfreq = 5
+numpoints = 30
+iters = 60
+colcheckfreq = 1
+baumgarte = 0.1
+ropewidth = 12.0
+endpointrad = 12.0
 metadata/_custom_type_script = "uid://cjx88jgh8jrrr"
 
 [node name="Box" parent="." instance=ExtResource("3_l1v76")]
@@ -46,14 +49,11 @@ pivdist = 25.0
 pivthick = 20.0
 metadata/_custom_type_script = "uid://blrfdsvksug4j"
 
-[node name="StaticBody2D2" type="StaticBody2D" parent="."]
-position = Vector2(242, 241)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
-shape = SubResource("CircleShape2D_ct7aa")
-
 [node name="Platform" type="Node2D" parent="."]
 position = Vector2(400, 382)
 script = ExtResource("5_ocj2s")
 width = 200
 metadata/_custom_type_script = "uid://qnyx38i8kqa4"
+
+[node name="Pin" parent="." instance=ExtResource("6_din8e")]
+rad = 30.0

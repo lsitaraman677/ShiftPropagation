@@ -3,6 +3,9 @@ extends Node2D
 var startpos = null
 var startclick = null
 
+func _ready():
+	$RigidBody2D.freeze_mode = RigidBody2D.FREEZE_MODE_STATIC
+
 func process_click(clickloc):
 	if is_point_in_collision_shape(clickloc, $RigidBody2D/CollisionShape2D):
 		startclick = clickloc
@@ -18,7 +21,6 @@ func mouseupdate(loc):
 func release():
 	startpos = null
 	startclick = null
-	$RigidBody2D.freeze = false
 	
 func is_point_in_collision_shape(global_pt: Vector2, col_shape: CollisionShape2D) -> bool:
 	if col_shape.disabled or col_shape.shape == null:
@@ -40,3 +42,9 @@ func is_point_in_collision_shape(global_pt: Vector2, col_shape: CollisionShape2D
 		if hit.collider == parent and hit.shape == col_shape.get_index():
 			return true
 	return false
+
+func freeze():
+	$RigidBody2D.freeze = true
+	
+func unfreeze():
+	$RigidBody2D.freeze = false

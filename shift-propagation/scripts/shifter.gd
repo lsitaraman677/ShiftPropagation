@@ -2,7 +2,7 @@
 class_name Shifter
 extends Node2D
 
-const constt = 1e6
+const constt = 1e7
 const maxtime = 1.0
 var curt = 0.0
 var fact = 1.0
@@ -36,6 +36,7 @@ func _ready():
 	var dummystatic = StaticBody2D.new()
 	platform = RigidBody2D.new()
 	platform.mass = 100
+	platform.freeze_mode = RigidBody2D.FREEZE_MODE_STATIC
 	
 	hitbox = CollisionShape2D.new()
 	hitbox.shape = RectangleShape2D.new()
@@ -112,3 +113,9 @@ func _physics_process(dt):
 func shift():
 	fact *= -1
 	curt = 0.0
+	
+func freeze():
+	platform.freeze = true
+
+func unfreeze():
+	platform.freeze = false
