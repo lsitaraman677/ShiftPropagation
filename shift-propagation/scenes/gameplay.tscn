@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://f34fh3uf4tdh"]
+[gd_scene load_steps=9 format=3 uid="uid://f34fh3uf4tdh"]
 
 [ext_resource type="Script" uid="uid://kfq28ujptth0" path="res://scripts/gameplay.gd" id="1_00tan"]
 [ext_resource type="Script" uid="uid://cjx88jgh8jrrr" path="res://scripts/rope.gd" id="2_l1v76"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://blrfdsvksug4j" path="res://scripts/shifter.gd" id="4_ct7aa"]
 [ext_resource type="Script" uid="uid://qnyx38i8kqa4" path="res://scripts/platform.gd" id="5_ocj2s"]
 [ext_resource type="PackedScene" uid="uid://c3506j03m4tru" path="res://scenes/pin.tscn" id="6_din8e"]
+[ext_resource type="PackedScene" uid="uid://cf1236gvaj36b" path="res://scenes/inventory.tscn" id="7_4bh5q"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ct7aa"]
 size = Vector2(1302.5, 65.5)
@@ -27,6 +28,8 @@ metadata/_custom_type_script = "uid://cjx88jgh8jrrr"
 
 [node name="Box" parent="." instance=ExtResource("3_l1v76")]
 position = Vector2(823, 227)
+width = 50
+height = 50
 
 [node name="StaticBody2D" type="StaticBody2D" parent="."]
 position = Vector2(606, 606)
@@ -52,8 +55,16 @@ metadata/_custom_type_script = "uid://blrfdsvksug4j"
 [node name="Platform" type="Node2D" parent="."]
 position = Vector2(400, 382)
 script = ExtResource("5_ocj2s")
-width = 200
 metadata/_custom_type_script = "uid://qnyx38i8kqa4"
 
 [node name="Pin" parent="." instance=ExtResource("6_din8e")]
 rad = 30.0
+
+[node name="Inventory" parent="." instance=ExtResource("7_4bh5q")]
+position = Vector2(55, 24)
+nodename = "botright"
+rows = 1
+cols = 3
+
+[node name="botright" type="Node2D" parent="Inventory"]
+position = Vector2(1055, 145)

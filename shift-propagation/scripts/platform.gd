@@ -17,6 +17,7 @@ var pivot
 var collisionshape
 var colorrect
 var rigidbody
+var a2d
 
 var startpos
 var startclick
@@ -51,6 +52,13 @@ func _draw():
 	pivot.node_a = rigidbody.get_path()
 	pivot.node_b = dummystatic.get_path()
 	add_child(pivot)
+	
+	a2d = Area2D.new()
+	add_child(a2d)
+	var a2d_rect = CollisionShape2D.new()
+	a2d_rect.shape = RectangleShape2D.new()
+	a2d_rect.shape.size = Vector2(width, height)
+	a2d.add_child(a2d_rect)
 
 	queue_redraw()
 	
@@ -109,8 +117,16 @@ func mouseupdate(loc):
 		global_rotation = startrot + ang - initialang
 	else:
 		global_position = startpos + loc - startclick
+	if valid_pos():
+		modulate = Color(1.0, 1.0, 1.0)
+	else:
+		modulate = Color(1.0, 0.6, 0.6)
 	
 func release():
+	if not valid_pos():
+		global_position = startpos
+		global_rotation = startrot
+	modulate = Color(1.0, 1.0, 1.0)
 	startpos = null
 	startclick = null
 	startrot = null
@@ -141,3 +157,31 @@ func freeze():
 	
 func unfreeze():
 	rigidbody.freeze = false
+	
+func get_bound_rect():
+	var unit = Vector2(cos(rotation), sin(rotation))
+	var p1 = Vector2.ZERO - 0.5 * (width + height) * unit
+	var p2 = Vector2.ZERO + 0.5 * (width + height) * unit
+	var minx
+	var maxx
+	var miny
+	var maxy
+	if p1.x > p2.x:
+		minx = p2.x
+		maxx = p1.x
+	else:
+		minx = p1.x
+		maxx = p2.x
+	if p1.y > p1.y:
+		miny = p2.y
+		maxy = p1.y
+	else:
+		miny = p1.y
+		maxy = p2.y
+	miny -= 0.5 * height
+	maxy += 0.5 * height
+	return [minx, miny, (maxx - minx), (maxy - miny)]
+
+func valid_pos():
+	var bodies = a2d.get_overlapping_bodies()
+	return len(bodies) < 2

@@ -1,18 +1,29 @@
 extends Node2D
 
 var stuff = []
+var ropes = []
 var clicked = false
 var justclicked = false
 var justreleased = false
+
+var inventory = false
 
 var holding = null
 
 func _ready():
 	stuff.append(get_children()[0])
 	stuff.append(get_children()[1])
-	stuff.append(get_children()[-1])
 	stuff.append(get_children()[-2])
 	stuff.append(get_children()[-3])
+	stuff.append(get_children()[-4])
+	
+	ropes.append(get_children()[0])
+	
+	#$Inventory.add_item(Platform.new())
+	var r = Rope.new()
+	r.length = 400
+	r.display_only = true
+	$Inventory.add_item(r)
 	
 func _process(dt):
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
@@ -29,20 +40,31 @@ func _process(dt):
 		else:
 			justreleased = false
 		justclicked = false
-		
+	
 	if justreleased:
-		if holding != null:
+		if inventory:
+			$Inventory.release()
+			inventory = false
+		elif holding != null:
 			holding.release()
 			holding = null
 	if justclicked:
-		for thing in stuff:
-			if thing.has_method("process_click"):
-				if thing.process_click(get_global_mouse_position()):
-					holding = thing
-					break
+		var globalpos = get_global_mouse_position()
+		inventory = $Inventory.process_click(globalpos)
+		if not inventory:
+			for thing in stuff:
+				if thing.has_method("process_click"):
+					if thing.process_click(globalpos):
+						holding = thing
+						break
+		else:
+			print('invie!!')
 	else:
-		if holding != null:
+		if inventory:
+			$Inventory.mouseupdate(get_global_mouse_position())
+		elif holding != null:
 			holding.mouseupdate(get_global_mouse_position())
+	
 	if Input.is_action_just_pressed("f"):
 		freeze_objects()
 	if Input.is_action_just_pressed("u"):
@@ -50,7 +72,7 @@ func _process(dt):
 
 func freeze_objects():
 	for thing in stuff:
-		if thing is Rope:
+		if thing is Rope or thing.has_method("iambox"):
 			continue
 		thing.freeze()
 	print('here')

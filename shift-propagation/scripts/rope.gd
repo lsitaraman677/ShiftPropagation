@@ -2,6 +2,8 @@
 class_name Rope
 extends Node2D
 
+var display_only = false
+
 var curpoints := PackedVector2Array()
 var prevpoints := PackedVector2Array()
 var paused := false
@@ -16,6 +18,8 @@ var velfact = 10
 
 var goalpos = null
 var stretched = false
+
+var curlength = 0
 
 @export var length: float = 200.0:
 	set(value):
@@ -85,11 +89,11 @@ func _ready() -> void:
 		set_process(false)
 
 
-func _exit_tree() -> void:
-	if is_instance_valid(anchor1) and not anchor1.is_inside_tree():
-		anchor1.queue_free()
-	if is_instance_valid(anchor2) and not anchor2.is_inside_tree():
-		anchor2.queue_free()
+#func _exit_tree() -> void:
+	#if is_instance_valid(anchor1) and not anchor1.is_inside_tree():
+		#anchor1.queue_free()
+	#if is_instance_valid(anchor2) and not anchor2.is_inside_tree():
+		#anchor2.queue_free()
 
 
 func _init_points() -> void:
@@ -238,6 +242,8 @@ func _apply_rope_impulse(a1_pos: Vector2, a2_pos: Vector2, dt: float) -> void:
 	for i in range(n - 1):
 		total_len += (curpoints[i + 1] - curpoints[i]).length()
 
+	curlength = total_len
+
 	var stretch_px := total_len - length
 	
 	#if stretch_px < 1.0:
@@ -300,16 +306,24 @@ func _apply_rope_impulse(a1_pos: Vector2, a2_pos: Vector2, dt: float) -> void:
 
 
 func _draw() -> void:
+	
 	if curpoints.size() < 2:
 		return
 		
 	var localposes := PackedVector2Array()
-	for p in curpoints:
-		localposes.append(to_local(p))
+	if display_only:
+		localposes = curpoints
+	else:
+		for p in curpoints:
+			localposes.append(to_local(p))
+		
+	var col = Color(1.0, 1.0, 1.0)
+	if (curlength - length) > 10:
+		col = Color(1.0, 0.4, 0.4)
 
-	draw_circle(localposes[0], endpointrad, Color.WHITE)
-	draw_circle(localposes[localposes.size() - 1], endpointrad, Color.WHITE)
-	draw_polyline(localposes, Color.WHITE, ropewidth, true)
+	draw_circle(localposes[0], endpointrad, col)
+	draw_circle(localposes[localposes.size() - 1], endpointrad, col)
+	draw_polyline(localposes, col, ropewidth, true)
 
 
 func updateexcludes() -> void:
@@ -415,4 +429,25 @@ func release() -> void:
 			object2 = null
 		updateexcludes()
 	holding = null
+	
+func get_bound_rect():
+	var p1 = curpoints[0]
+	var minx = p1.x
+	var maxx = p1.x
+	var miny = p1.y
+	var maxy = p1.y
+	for p in curpoints:
+		if p.x > maxx:
+			maxx = p.x
+		elif p.x < minx:
+			minx = p.x
+		if p.y > maxy:
+			maxy = p.y
+		elif p.y < miny:
+			miny = p.y
+	return [minx, miny, (maxx - minx), (maxy - miny)]
+	
+func valid_pos():
+	return true
+	
 	
