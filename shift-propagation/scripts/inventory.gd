@@ -127,3 +127,6 @@ func release():
 		holding.global_position = globalpos
 		if holding is Rope or holding.has_method("iambox"):
 			holding.unfreeze()
+			if holding is Rope:
+				holding.start_display()
+				parent.ropes.append(holding)

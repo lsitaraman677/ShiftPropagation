@@ -26,25 +26,25 @@ var curlength = 0
 		length = value
 		_rebuild_preview()
 
-@export var numpoints: int = 20:
+@export var numpoints: int = 30:
 	set(value):
 		numpoints = max(2, value)
 		_rebuild_preview()
 
-@export var iters: int = 30
-@export var colcheckfreq: int = 10
+@export var iters: int = 60
+@export var colcheckfreq: int = 2
 @export var damping: float = 0.98
 ## Controls how aggressively existing stretch is pulled back per frame (0.1 to 0.4).
 @export_range(0.05, 0.5, 0.01) var baumgarte: float = 0.2
 
-@export var ropewidth: float = 10.0:
+@export var ropewidth: float = 12.0:
 	set(value):
 		ropewidth = value
 		if query and query.shape:
 			query.shape.radius = ropewidth * 0.5
 		queue_redraw()
 
-@export var endpointrad: float = 10.0:
+@export var endpointrad: float = 12.0:
 	set(value):
 		endpointrad = value
 		queue_redraw()
@@ -318,7 +318,7 @@ func _draw() -> void:
 			localposes.append(to_local(p))
 		
 	var col = Color(1.0, 1.0, 1.0)
-	if (curlength - length) > 10:
+	if (curlength - length) > 20:
 		col = Color(1.0, 0.4, 0.4)
 
 	draw_circle(localposes[0], endpointrad, col)
@@ -449,5 +449,14 @@ func get_bound_rect():
 	
 func valid_pos():
 	return true
+	
+func start_display():
+	display_only = false
+	for i in range(len(curpoints)):
+		curpoints[i] += global_position
+		prevpoints[i] += global_position
+	anchor1.global_position = curpoints[0]
+	anchor2.global_position = curpoints[-1]
+
 	
 	

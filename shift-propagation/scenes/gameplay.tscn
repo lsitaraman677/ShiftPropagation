@@ -18,12 +18,7 @@ script = ExtResource("1_00tan")
 position = Vector2(496, 276)
 script = ExtResource("2_l1v76")
 length = 500.0
-numpoints = 30
-iters = 60
-colcheckfreq = 1
 baumgarte = 0.1
-ropewidth = 12.0
-endpointrad = 12.0
 metadata/_custom_type_script = "uid://cjx88jgh8jrrr"
 
 [node name="Box" parent="." instance=ExtResource("3_l1v76")]
@@ -61,10 +56,10 @@ metadata/_custom_type_script = "uid://qnyx38i8kqa4"
 rad = 30.0
 
 [node name="Inventory" parent="." instance=ExtResource("7_4bh5q")]
-position = Vector2(55, 24)
+position = Vector2(32, 28)
 nodename = "botright"
 rows = 1
 cols = 3
 
 [node name="botright" type="Node2D" parent="Inventory"]
-position = Vector2(1055, 145)
+position = Vector2(419, 84)

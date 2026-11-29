@@ -42,7 +42,7 @@ func release():
 
 func valid_pos():
 	for r in get_parent().ropes:
-		if (r.curlength - r.length) > 10:
+		if (r.curlength - r.length) > 20:
 			return false
 	var bodies = $Area2D.get_overlapping_bodies()
 	return len(bodies) < 2
