@@ -17,6 +17,7 @@ func updatecircs():
 func _ready():
 	$StaticBody2D/CollisionShape2D.shape.radius = rad
 	$Area2D/CollisionShape2D.shape.radius = rad
+	$StaticBody2D.collision_layer = (1 << 1) + 1
 
 func process_click(clickloc):
 	if (clickloc - global_position).length() < rad:
@@ -40,8 +41,10 @@ func release():
 	startpos = null
 	startclick = null
 
-func valid_pos():
-	for r in get_parent().ropes:
+func valid_pos(ropes = null):
+	if ropes == null:
+		ropes = get_parent().ropes
+	for r in ropes:
 		if (r.curlength - r.length) > 20:
 			return false
 	var bodies = $Area2D.get_overlapping_bodies()
@@ -52,3 +55,16 @@ func freeze():
 	
 func unfreeze():
 	pass
+
+func get_bound_rect():
+	return [-rad, -rad, 2*rad, 2*rad]
+
+func iampin():
+	pass
+
+func disable_collision():
+	$StaticBody2D.collision_layer = 0
+
+func enable_collision():
+	$StaticBody2D.collision_layer = (1 << 1) + 1
+	print($StaticBody2D.collision_layer)

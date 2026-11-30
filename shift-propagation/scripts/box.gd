@@ -18,13 +18,14 @@ func updaterects():
 		$RigidBody2D/CollisionShape2D.shape.size = Vector2(width, height)
 		$RigidBody2D/ColorRect.size = Vector2(width, height)
 		$RigidBody2D/ColorRect.position = -Vector2(width, height) * 0.5
-		$Area2D/CollisionShape2D.shape.size = Vector2(width, height)
+		$RigidBody2D/Area2D/CollisionShape2D.shape.size = Vector2(width, height)
 
 func _ready():
 	$RigidBody2D.freeze_mode = RigidBody2D.FREEZE_MODE_STATIC
 	$RigidBody2D/CollisionShape2D.shape.size = Vector2(width, height)
 	$RigidBody2D/ColorRect.size = Vector2(width, height)
 	$RigidBody2D/ColorRect.position = -Vector2(width, height) * 0.5
+	$RigidBody2D/Area2D/CollisionShape2D.shape.size = Vector2(width, height)
 
 func process_click(clickloc):
 	if is_point_in_collision_shape(clickloc, $RigidBody2D/CollisionShape2D):
@@ -37,14 +38,19 @@ func process_click(clickloc):
 func mouseupdate(loc):
 	if startpos != null:
 		global_position = startpos + loc - startclick
+		if not is_valid_pos():
+			modulate = Color(1.0, 0.6, 0.6)
+		else:
+			modulate = Color(1.0, 1.0, 1.0)
 	
 func release():
 	if not is_valid_pos():
 		global_position = startpos
-	else:
-		$RigidBody2D.freeze = false
+	#else:
+		#$RigidBody2D.freeze = false
 	startpos = null
 	startclick = null
+	modulate = Color(1.0, 1.0, 1.0)
 	
 func is_point_in_collision_shape(global_pt: Vector2, col_shape: CollisionShape2D) -> bool:
 	if col_shape.disabled or col_shape.shape == null:
@@ -75,9 +81,21 @@ func unfreeze():
 	#pass
 	$RigidBody2D.freeze = false
 	
-func is_valid_pos():
-	var bodies = $Area2D.get_overlapping_bodies()
+func is_valid_pos(ropes = null):
+	if ropes == null:
+		ropes = get_parent().ropes
+	for r in ropes:
+		if (r.curlength - r.length) > 20:
+			return false
+	var bodies = $RigidBody2D/Area2D.get_overlapping_bodies()
 	return len(bodies) < 2
 	
 func iambox():
 	pass
+	
+func disable_collision():
+	$RigidBody2D.collision_layer = 0
+
+func enable_collision():
+	$RigidBody2D.collision_layer = 1
+	

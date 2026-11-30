@@ -30,9 +30,13 @@ func add_item(newnode):
 	var hf = (botright.global_position.y - global_position.y) / rows
 	var w = wf * boxperc * boxperc
 	var h = hf * boxperc * boxperc
+	var parent = newnode.get_parent()
+	if parent:
+		parent.remove_child(newnode)
 	add_child(newnode)
 	newnode.position = Vector2(400, 400)
 	newnode.freeze()
+	newnode.disable_collision()
 	prerect = newnode.get_bound_rect() # x, y, w, h
 	var scalew = w / prerect[2]
 	var scaleh = h / prerect[3]
@@ -105,28 +109,33 @@ func process_click(clickloc):
 	off = (holding.position - cent) / holding.scale.x
 	holding.scale = Vector2.ONE
 	startloc = loc
+	if holding.has_method("iampin"):
+		holding.enable_collision()
 	return true
 	
 func mouseupdate(mouseloc):
 	var loc = mouseloc - global_position
 	var newcent = cent + loc - startloc
 	holding.position = newcent + off
-	if holding.valid_pos():
+	if holding.valid_pos(get_parent().ropes):
 		holding.modulate = Color(1.0, 1.0, 1.0, 0.5)
 	else:
 		holding.modulate = Color(1.0, 0.6, 0.6, 0.5)
 		
 func release():
-	if holding.valid_pos():
+	var parent = get_parent()
+	if holding.valid_pos(parent.ropes):
 		holding.modulate = Color(1.0, 1.0, 1.0)
 		var globalpos = holding.global_position
 		remove_child(holding)
-		var parent = get_parent()
 		parent.add_child(holding)
 		parent.stuff.append(holding)
 		holding.global_position = globalpos
-		if holding is Rope or holding.has_method("iambox"):
+		holding.enable_collision()
+		if holding is Rope:
 			holding.unfreeze()
-			if holding is Rope:
-				holding.start_display()
-				parent.ropes.append(holding)
+	else:
+		holding.scale = startscale
+		holding.position = startpos
+		holding.modulate = Color(1.0, 1.0, 1.0)
+		holding.disable_collision()

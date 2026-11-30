@@ -182,6 +182,17 @@ func get_bound_rect():
 	maxy += 0.5 * height
 	return [minx, miny, (maxx - minx), (maxy - miny)]
 
-func valid_pos():
+func valid_pos(ropes = null):
+	if ropes == null:
+		ropes = get_parent().ropes
+	for r in ropes:
+		if (r.curlength - r.length) > 20:
+			return false
 	var bodies = a2d.get_overlapping_bodies()
 	return len(bodies) < 2
+	
+func disable_collision():
+	rigidbody.collision_layer = 0
+
+func enable_collision():
+	rigidbody.collision_layer = 1

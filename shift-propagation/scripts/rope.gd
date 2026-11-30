@@ -142,7 +142,8 @@ func _physics_process(dt: float) -> void:
 		
 		# 1. Verlet integration
 		for i in range(n):
-			curpoints[i] += (curpoints[i] - prevpoints[i]) * damping + Vector2(0, 1) * g * dt * dt
+			var diff = curpoints[i] - prevpoints[i]
+			curpoints[i] += diff * damping + Vector2(0, 1) * g * dt * dt
 				
 		var a1_pos := anchor1.global_position
 		var a2_pos := anchor2.global_position
@@ -447,7 +448,7 @@ func get_bound_rect():
 			miny = p.y
 	return [minx, miny, (maxx - minx), (maxy - miny)]
 	
-func valid_pos():
+func valid_pos(dummy):
 	return true
 	
 func start_display():
@@ -458,5 +459,9 @@ func start_display():
 	anchor1.global_position = curpoints[0]
 	anchor2.global_position = curpoints[-1]
 
-	
+func disable_collision():
+	display_only = true
+
+func enable_collision():
+	start_display()
 	

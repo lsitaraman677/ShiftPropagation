@@ -13,7 +13,7 @@ var holding = null
 func _ready():
 	stuff.append(get_children()[0])
 	stuff.append(get_children()[1])
-	stuff.append(get_children()[-2])
+	#stuff.append(get_children()[-2])
 	stuff.append(get_children()[-3])
 	stuff.append(get_children()[-4])
 	
@@ -22,8 +22,15 @@ func _ready():
 	#$Inventory.add_item(Platform.new())
 	var r = Rope.new()
 	r.length = 400
-	r.display_only = true
 	$Inventory.add_item(r)
+	
+	var p = Platform.new()
+	p.width = 500
+	p.height = 50
+	$Inventory.add_item(p)
+	
+	$Inventory.add_item($Pin)
+	
 	
 func _process(dt):
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
@@ -72,7 +79,7 @@ func _process(dt):
 
 func freeze_objects():
 	for thing in stuff:
-		if thing is Rope or thing.has_method("iambox"):
+		if thing is Rope:
 			continue
 		thing.freeze()
 	print('here')
