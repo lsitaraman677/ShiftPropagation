@@ -17,6 +17,7 @@ var pivot
 var collisionshape
 var colorrect
 var rigidbody
+var dummystatic
 var a2d
 
 var startpos
@@ -28,7 +29,7 @@ func _ready():
 	
 	rigidbody = RigidBody2D.new()
 	rigidbody.freeze_mode = RigidBody2D.FREEZE_MODE_STATIC
-	var dummystatic = StaticBody2D.new()
+	dummystatic = StaticBody2D.new()
 	add_child(rigidbody)
 	add_child(dummystatic)
 	collisionshape = CollisionShape2D.new()
@@ -49,9 +50,9 @@ func _draw():
 	rigidbody.add_child(collisionshape)
 	rigidbody.add_child(colorrect)
 	pivot = PinJoint2D.new()
-	pivot.node_a = rigidbody.get_path()
-	pivot.node_b = dummystatic.get_path()
 	add_child(pivot)
+	pivot.node_a = pivot.get_path_to(rigidbody)
+	pivot.node_b = pivot.get_path_to(dummystatic)
 	
 	a2d = Area2D.new()
 	add_child(a2d)
@@ -196,3 +197,4 @@ func disable_collision():
 
 func enable_collision():
 	rigidbody.collision_layer = 1
+	

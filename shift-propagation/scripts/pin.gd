@@ -67,4 +67,3 @@ func disable_collision():
 
 func enable_collision():
 	$StaticBody2D.collision_layer = (1 << 1) + 1
-	print($StaticBody2D.collision_layer)

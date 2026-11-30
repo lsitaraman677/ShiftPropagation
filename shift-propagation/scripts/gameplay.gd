@@ -14,8 +14,9 @@ func _ready():
 	stuff.append(get_children()[0])
 	stuff.append(get_children()[1])
 	#stuff.append(get_children()[-2])
-	stuff.append(get_children()[-3])
 	stuff.append(get_children()[-4])
+	stuff.append(get_children()[-5])
+	stuff.append(get_children()[-1])
 	
 	ropes.append(get_children()[0])
 	
@@ -25,8 +26,8 @@ func _ready():
 	$Inventory.add_item(r)
 	
 	var p = Platform.new()
-	p.width = 500
-	p.height = 50
+	#p.width = 50
+	#p.height = 50
 	$Inventory.add_item(p)
 	
 	$Inventory.add_item($Pin)
