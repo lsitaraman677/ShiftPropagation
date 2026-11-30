@@ -91,3 +91,7 @@ func unfreeze_objects():
 	for thing in stuff:
 		thing.unfreeze()
 	print('here')
+	
+func set_inventory_rect(p1, p2):
+	$Camera2D/Inventory.position = p1
+	$Camera2D/Inventory/botright.position = p2 - p1

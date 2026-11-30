@@ -7,7 +7,7 @@
 [ext_resource type="Script" uid="uid://qnyx38i8kqa4" path="res://scripts/platform.gd" id="5_ocj2s"]
 [ext_resource type="PackedScene" uid="uid://c3506j03m4tru" path="res://scenes/pin.tscn" id="6_din8e"]
 [ext_resource type="PackedScene" uid="uid://cf1236gvaj36b" path="res://scenes/inventory.tscn" id="7_4bh5q"]
-[ext_resource type="Script" uid="uid://j431k6i4b7eq" path="res://scenes/cameramove.gd" id="8_101mb"]
+[ext_resource type="Script" uid="uid://j431k6i4b7eq" path="res://scripts/cameramove.gd" id="8_101mb"]
 [ext_resource type="Script" uid="uid://cp44tbsv6bpu3" path="res://scripts/bouncer.gd" id="8_e124b"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ct7aa"]
