@@ -117,14 +117,15 @@ func mouseupdate(mouseloc):
 	var loc = mouseloc - global_position
 	var newcent = cent + loc - startloc
 	holding.position = newcent + off
-	if holding.valid_pos(get_parent().ropes):
+	var parent = get_parent().get_parent()
+	if holding.valid_pos(parent.ropes, parent.bouncers):
 		holding.modulate = Color(1.0, 1.0, 1.0, 0.5)
 	else:
 		holding.modulate = Color(1.0, 0.6, 0.6, 0.5)
 		
 func release():
-	var parent = get_parent()
-	if holding.valid_pos(parent.ropes):
+	var parent = get_parent().get_parent()
+	if holding.valid_pos(parent.ropes, parent.bouncers):
 		holding.modulate = Color(1.0, 1.0, 1.0)
 		var globalpos = holding.global_position
 		remove_child(holding)

@@ -81,11 +81,16 @@ func unfreeze():
 	#pass
 	$RigidBody2D.freeze = false
 	
-func is_valid_pos(ropes = null):
+func is_valid_pos(ropes = null, bouncers = null):
 	if ropes == null:
 		ropes = get_parent().ropes
+	if bouncers == null:
+		bouncers = get_parent().bouncers
 	for r in ropes:
 		if (r.curlength - r.length) > 20:
+			return false
+	for b in bouncers:
+		if $RigidBody2D/Area2D.overlaps_area(b.a2d):
 			return false
 	var bodies = $RigidBody2D/Area2D.get_overlapping_bodies()
 	return len(bodies) < 2

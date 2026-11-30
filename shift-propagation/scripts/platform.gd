@@ -183,11 +183,16 @@ func get_bound_rect():
 	maxy += 0.5 * height
 	return [minx, miny, (maxx - minx), (maxy - miny)]
 
-func valid_pos(ropes = null):
+func valid_pos(ropes = null, bouncers = null):
 	if ropes == null:
 		ropes = get_parent().ropes
+	if bouncers == null:
+		bouncers = get_parent().bouncers
 	for r in ropes:
 		if (r.curlength - r.length) > 20:
+			return false
+	for b in bouncers:
+		if a2d.overlaps_area(b.a2d):
 			return false
 	var bodies = a2d.get_overlapping_bodies()
 	return len(bodies) < 2

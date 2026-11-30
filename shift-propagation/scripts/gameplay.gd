@@ -2,6 +2,7 @@ extends Node2D
 
 var stuff = []
 var ropes = []
+var bouncers = []
 var clicked = false
 var justclicked = false
 var justreleased = false
@@ -16,21 +17,22 @@ func _ready():
 	#stuff.append(get_children()[-2])
 	stuff.append(get_children()[-4])
 	stuff.append(get_children()[-5])
-	stuff.append(get_children()[-1])
+	stuff.append(get_children()[-2])
+	bouncers.append(get_children()[-2])
 	
 	ropes.append(get_children()[0])
 	
 	#$Inventory.add_item(Platform.new())
 	var r = Rope.new()
 	r.length = 400
-	$Inventory.add_item(r)
+	$Camera2D/Inventory.add_item(r)
 	
 	var p = Platform.new()
 	#p.width = 50
 	#p.height = 50
-	$Inventory.add_item(p)
+	$Camera2D/Inventory.add_item(p)
 	
-	$Inventory.add_item($Pin)
+	$Camera2D/Inventory.add_item($Pin)
 	
 	
 func _process(dt):
@@ -51,14 +53,14 @@ func _process(dt):
 	
 	if justreleased:
 		if inventory:
-			$Inventory.release()
+			$Camera2D/Inventory.release()
 			inventory = false
 		elif holding != null:
 			holding.release()
 			holding = null
 	if justclicked:
 		var globalpos = get_global_mouse_position()
-		inventory = $Inventory.process_click(globalpos)
+		inventory = $Camera2D/Inventory.process_click(globalpos)
 		if not inventory:
 			for thing in stuff:
 				if thing.has_method("process_click"):
@@ -69,7 +71,7 @@ func _process(dt):
 			print('invie!!')
 	else:
 		if inventory:
-			$Inventory.mouseupdate(get_global_mouse_position())
+			$Camera2D/Inventory.mouseupdate(get_global_mouse_position())
 		elif holding != null:
 			holding.mouseupdate(get_global_mouse_position())
 	

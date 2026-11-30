@@ -170,7 +170,7 @@ func _physics_process(dt: float) -> void:
 
 
 func _draw() -> void:
-		
+	
 	if display_only or Engine.is_editor_hint():
 		draw_line(Vector2.ZERO, anchor, col, ropewidth, true)
 	else:
@@ -203,9 +203,19 @@ func mouseupdate(loc: Vector2) -> void:
 		position = startpos + loc - startclickloc
 	elif anchoridx == 2:
 		anchor = startpos + loc - startclickloc
-
+	if valid_pos():
+		col = Color(0.0, 0.0, 0.0)
+	else:
+		col = Color(0.3, 0, 0)
+		
 func release():
+	if not valid_pos():
+		if anchoridx == 1:
+			position = startpos
+		elif anchoridx == 2:
+			anchor = startpos
 	anchoridx = 0
+	col = Color(0.0, 0.0, 0.0)
 	
 func get_bound_rect():
 	var minx
@@ -226,6 +236,6 @@ func get_bound_rect():
 		maxy = 0
 	return [minx, miny, (maxx - minx), (maxy - miny)]
 	
-func valid_pos(dummy):
-	var bodies = a2d.get_colliding_bodies()
+func valid_pos(dummy = 0):
+	var bodies = a2d.get_overlapping_bodies()
 	return len(bodies) == 0

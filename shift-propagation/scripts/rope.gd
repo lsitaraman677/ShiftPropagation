@@ -448,7 +448,7 @@ func get_bound_rect():
 			miny = p.y
 	return [minx, miny, (maxx - minx), (maxy - miny)]
 	
-func valid_pos(dummy):
+func valid_pos(dummy1=0, dummy2=0):
 	return true
 	
 func start_display():
