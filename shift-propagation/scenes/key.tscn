@@ -1,7 +1,7 @@
-[gd_scene load_steps=5 format=3 uid="uid://bv6qtpd4rsifx"]
+[gd_scene load_steps=5 format=3 uid="uid://du2bljn2puxyg"]
 
-[ext_resource type="Script" uid="uid://chpl5lopjkxf5" path="res://scripts/key.gd" id="1_fttkb"]
-[ext_resource type="Texture2D" uid="uid://caumdgv7uqxle" path="res://assets/icon.svg" id="2_wy8tx"]
+[ext_resource type="Script" path="res://scripts/key.gd" id="1_fttkb"]
+[ext_resource type="Texture2D" uid="uid://bmgl6y4oe62x8" path="res://assets/key_Shift-removebg-preview.png" id="2_fttkb"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fttkb"]
 resource_local_to_scene = true
@@ -17,7 +17,7 @@ script = ExtResource("1_fttkb")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 scale = Vector2(0.2265625, 0.2265625)
-texture = ExtResource("2_wy8tx")
+texture = ExtResource("2_fttkb")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CapsuleShape2D_fttkb")
