@@ -12,7 +12,7 @@ func _ready() -> void:
 	$Gameplay.set_inventory_rc(3, 3)
 	$Gameplay.add_to_inventory($Bouncer)
 	$Gameplay.add_to_inventory($Rope)
-	$Gameplay.add_to_inventory($Shifter)
+	#$Gameplay.add_to_inventory($Shifter)
 	$Key.unfreeze()
 	$Gameplay/Camera2D.hide()
 	$Gameplay/Camera2D.input_disabled = true
