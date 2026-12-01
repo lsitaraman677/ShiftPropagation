@@ -24,7 +24,8 @@ var curlength = 0
 @export var length: float = 200.0:
 	set(value):
 		length = value
-		_rebuild_preview()
+		if Engine.is_editor_hint():
+			_rebuild_preview()
 
 @export var numpoints: int = 30:
 	set(value):
@@ -319,7 +320,7 @@ func _draw() -> void:
 			localposes.append(to_local(p))
 		
 	var col = Color(1.0, 1.0, 1.0)
-	if (curlength - length) > 20:
+	if (curlength - length) > 10:
 		col = Color(1.0, 0.4, 0.4)
 
 	draw_circle(localposes[0], endpointrad, col)
@@ -472,3 +473,8 @@ func set_points(val):
 func zero_vels():
 	prevpoints = curpoints.duplicate()
 	
+func increase_length():
+	length += 5
+
+func decrease_length():
+	length -= 5

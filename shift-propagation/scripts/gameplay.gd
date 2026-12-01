@@ -80,6 +80,7 @@ func _process(dt):
 func freeze_objects():
 	for thing in get_effective_stuff():
 		if thing is Rope:
+			thing.decrease_length()
 			continue
 		thing.freeze_body()
 		
@@ -89,6 +90,8 @@ func unfreeze_objects():
 		thing.zero_vels()
 		if thing is Shifter:
 			thing.fact = 0.0
+		if thing is Rope:
+			thing.increase_length()
 			
 func set_inventory_rect(p1, p2):
 	$Camera2D/Inventory.position = p1

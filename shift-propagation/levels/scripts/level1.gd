@@ -34,6 +34,7 @@ func _process(dt):
 		$Text/Label5.modulate = Color(1.0, 1.0, 1.0, 0.0)
 		$Text/Label.modulate = Color(1.0, 1.0, 1.0, 2*(t-6.5))
 	elif t > 11.5 and t < 12:
+		$Key.freeze_body()
 		$Text/Label.modulate = Color(1.0, 1.0, 1.0, 1-2*(t-11.5))
 	elif t > 12 and t < 12.5:		
 		$Text/Label.modulate = Color(1.0, 1.0, 1.0, 0.0)
@@ -48,19 +49,19 @@ func _process(dt):
 		$Text/Label2.modulate = Color(1.0, 1.0, 1.0, 0.0)
 		$Text/Label4.modulate = Color(1.0, 1.0, 1.0, 0.0)
 		$Text/Label3.modulate = Color(1.0, 1.0, 1.0, 2*(t-22.5))
-	elif t > 27.5 and t < 28:
-		$Text/Label3.modulate = Color(1.0, 1.0, 1.0, 1-2*(t-27.5))
-	elif t > 28 and t < 28.5:
+	elif t > 29.5 and t < 30:
+		$Text/Label3.modulate = Color(1.0, 1.0, 1.0, 1-2*(t-29.5))
+	elif t > 30 and t < 30.5:
 		$Text/Label3.modulate = Color(1.0, 1.0, 1.0, 0.0)
-		$Gameplay/Camera2D/goodluck.modulate = Color(1.0, 1.0, 1.0, 2*(t-28))
-	elif t > 33 and t < 33.5:
-		$Gameplay/Camera2D/goodluck.modulate = Color(1.0, 1.0, 1.0, 1-2*(t-33))
-	elif t > 33.5 and t < 33.6:
+		$Gameplay/Camera2D/goodluck.modulate = Color(1.0, 1.0, 1.0, 2*(t-30))
+	elif t > 34 and t < 34.5:
+		$Gameplay/Camera2D/goodluck.modulate = Color(1.0, 1.0, 1.0, 1-2*(t-34))
+	elif t > 34.5 and t < 34.6:
 		$Gameplay/Camera2D/goodluck.modulate = Color(1.0, 1.0, 1.0, 0.0)
 	
 	
 	
-	if t > 4.5 and first:
+	if t > 6.5 and first:
 		$Gameplay/Camera2D.show()
 		#$Gameplay/Camera2D.input_disabled = false
 		first = false

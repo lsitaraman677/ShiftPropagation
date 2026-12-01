@@ -32,7 +32,9 @@ func _process(dt):
 		keythrow = true
 	if t > 0.8 and t < 1.7:
 		var y = lerp(0.0, -150.0, (t - 0.8) / 0.9)
+		var x = lerp(0.0, 160.0, (t - 0.8) / 0.9)
 		$Wall.position.y = y
+		$Topwall.position.x = x
 	if t > 7 and first:
 		$Gameplay/Camera2D.show()
 		$Gameplay/Camera2D.input_disabled = false

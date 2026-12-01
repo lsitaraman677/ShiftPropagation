@@ -1,10 +1,10 @@
-[gd_scene load_steps=11 format=3 uid="uid://dg6li1ihjcalv"]
+[gd_scene load_steps=13 format=3 uid="uid://dg6li1ihjcalv"]
 
 [ext_resource type="Script" uid="uid://c7bttvqnshiwq" path="res://levels/scripts/level4.gd" id="1_5n5v5"]
 [ext_resource type="PackedScene" uid="uid://f34fh3uf4tdh" path="res://scenes/gameplay.tscn" id="2_vot37"]
 [ext_resource type="Script" uid="uid://blrfdsvksug4j" path="res://scripts/shifter.gd" id="3_ij7rb"]
 [ext_resource type="PackedScene" uid="uid://du2bljn2puxyg" path="res://scenes/key.tscn" id="4_w1m3v"]
-[ext_resource type="PackedScene" uid="uid://da4rlhqcotgmx" path="res://scenes/goal.tscn" id="5_r71sk"]
+[ext_resource type="PackedScene" uid="uid://dgmcxtv2ak4js" path="res://scenes/goal.tscn" id="5_r71sk"]
 [ext_resource type="PackedScene" uid="uid://c3506j03m4tru" path="res://scenes/pin.tscn" id="7_5n5v5"]
 [ext_resource type="Script" uid="uid://qnyx38i8kqa4" path="res://scripts/platform.gd" id="7_cax0e"]
 [ext_resource type="Script" uid="uid://cjx88jgh8jrrr" path="res://scripts/rope.gd" id="8_vot37"]
@@ -14,6 +14,12 @@ size = Vector2(1768, 135.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w1m3v"]
 size = Vector2(32, 422.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5n5v5"]
+size = Vector2(516.25, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vot37"]
+size = Vector2(22, 22.5)
 
 [node name="Level4" type="Node2D"]
 script = ExtResource("1_5n5v5")
@@ -100,3 +106,27 @@ position = Vector2(-58, -166)
 script = ExtResource("8_vot37")
 length = 300.0
 metadata/_custom_type_script = "uid://cjx88jgh8jrrr"
+
+[node name="Topwall" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Topwall"]
+position = Vector2(-593.875, -392)
+shape = SubResource("RectangleShape2D_5n5v5")
+
+[node name="ColorRect" type="ColorRect" parent="Topwall"]
+offset_left = -854.0
+offset_top = -407.0
+offset_right = -335.0
+offset_bottom = -377.0
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
+position = Vector2(492, -14)
+shape = SubResource("RectangleShape2D_vot37")
+
+[node name="ColorRect" type="ColorRect" parent="StaticBody2D2"]
+offset_left = 481.0
+offset_top = -25.0
+offset_right = 503.0
+offset_bottom = -3.0

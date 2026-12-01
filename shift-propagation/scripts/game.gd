@@ -51,5 +51,7 @@ func end_level():
 	curl.queue_free()
 	for b in buttons:
 		b.show()
-		
 	
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event.is_action_pressed("escape"):
+		end_level()

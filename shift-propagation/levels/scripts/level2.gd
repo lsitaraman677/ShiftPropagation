@@ -23,7 +23,7 @@ func _process(dt):
 	t += dt
 	if t > 0.5 and not keythrow:
 		$Key.unfreeze()
-		$Key.linear_velocity = Vector2(-300, -276)
+		$Key.linear_velocity = Vector2(-300, -240)
 		keythrow = true
 	if t > 6.0 and first:
 		$Gameplay/Camera2D.show()

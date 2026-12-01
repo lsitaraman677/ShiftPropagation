@@ -20,6 +20,8 @@ var yp
 var prerect
 
 var items = []
+var itembools = []
+var holdingidx = -1
 
 func _ready():
 	pass
@@ -61,6 +63,7 @@ func add_item(newnode):
 	newnode.global_position = Vector2(xp, yp)
 	
 	items.append(newnode)
+	itembools.append(true)
 	
 func _process(dt):
 	queue_redraw()
@@ -97,12 +100,12 @@ func process_click(clickloc):
 	var r = int(loc.y / hf)
 	var c = int(loc.x / wf)
 	if loc.x < 0 or loc.y < 0 or r >= rows or c >= cols:
-		print('asfd')
 		return false
 	var idx = r * cols + c
-	if idx >= len(items):
+	if idx >= len(items) or not itembools[idx]:
 		return false
 	holding = items[idx]
+	holdingidx = idx
 	startpos = holding.position
 	startscale = holding.scale
 	cent = Vector2(c*wf, r*hf) + 0.5 * Vector2(wf, hf)
@@ -135,6 +138,10 @@ func release():
 		holding.enable_collision()
 		if holding is Rope:
 			holding.unfreeze()
+			parent.ropes.append(holding)
+		elif holding is Bouncer:
+			parent.bouncers.append(holding)
+		itembools[holdingidx] = false
 	else:
 		holding.scale = startscale
 		holding.position = startpos

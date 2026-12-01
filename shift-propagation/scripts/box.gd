@@ -82,7 +82,7 @@ func is_valid_pos(ropes = null, bouncers = null):
 	if bouncers == null:
 		bouncers = get_parent().bouncers
 	for r in ropes:
-		if (r.curlength - r.length) > 20:
+		if (r.curlength - r.length) > 10:
 			return false
 	for b in bouncers:
 		if $Area2D.overlaps_area(b.a2d):
