@@ -1,40 +1,40 @@
-[gd_scene load_steps=9 format=3 uid="uid://bisg8og1s106u"]
+[gd_scene format=3 uid="uid://bisg8og1s106u"]
 
 [ext_resource type="Script" uid="uid://dl0sfg5s6qfq0" path="res://levels/scripts/level3.gd" id="1_m2qrw"]
 [ext_resource type="PackedScene" uid="uid://f34fh3uf4tdh" path="res://scenes/gameplay.tscn" id="2_1ry2v"]
 [ext_resource type="Script" uid="uid://blrfdsvksug4j" path="res://scripts/shifter.gd" id="3_m6r0u"]
 [ext_resource type="PackedScene" uid="uid://du2bljn2puxyg" path="res://scenes/key.tscn" id="4_4vk71"]
-[ext_resource type="PackedScene" uid="uid://da4rlhqcotgmx" path="res://scenes/goal.tscn" id="5_2c3eh"]
+[ext_resource type="PackedScene" uid="uid://dgmcxtv2ak4js" path="res://scenes/goal.tscn" id="5_2c3eh"]
 [ext_resource type="Script" uid="uid://cp44tbsv6bpu3" path="res://scripts/bouncer.gd" id="6_rq30k"]
 [ext_resource type="Script" uid="uid://cjx88jgh8jrrr" path="res://scripts/rope.gd" id="7_1ry2v"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q64m3"]
 size = Vector2(1175, 112.5)
 
-[node name="Level3" type="Node2D"]
+[node name="Level3" type="Node2D" unique_id=1485274292]
 script = ExtResource("1_m2qrw")
 
-[node name="Gameplay" parent="." instance=ExtResource("2_1ry2v")]
+[node name="Gameplay" parent="." unique_id=622657085 instance=ExtResource("2_1ry2v")]
 
-[node name="tl" type="Node2D" parent="."]
+[node name="tl" type="Node2D" parent="." unique_id=1386145978]
 position = Vector2(-530, -288)
 
-[node name="br" type="Node2D" parent="."]
+[node name="br" type="Node2D" parent="." unique_id=234228466]
 position = Vector2(-367, -189)
 
-[node name="StaticBody2D" type="StaticBody2D" parent="."]
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=801871954]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=791735302]
 position = Vector2(2, 331.25)
 shape = SubResource("RectangleShape2D_q64m3")
 
-[node name="ColorRect" type="ColorRect" parent="StaticBody2D"]
+[node name="ColorRect" type="ColorRect" parent="StaticBody2D" unique_id=347022563]
 offset_left = -587.0
 offset_top = 275.0
 offset_right = 590.0
 offset_bottom = 387.0
 
-[node name="Shifter" type="Node2D" parent="."]
+[node name="Shifter" type="Node2D" parent="." unique_id=216982345]
 position = Vector2(229, 70)
 rotation = -0.5754068
 script = ExtResource("3_m6r0u")
@@ -43,22 +43,23 @@ height = 10.0
 pivdist = 17.5
 metadata/_custom_type_script = "uid://blrfdsvksug4j"
 
-[node name="Key" parent="." instance=ExtResource("4_4vk71")]
+[node name="Key" parent="." unique_id=1678921544 instance=ExtResource("4_4vk71")]
 position = Vector2(-498.00003, -180)
 rotation = -0.6511981
 
-[node name="Goal" parent="." instance=ExtResource("5_2c3eh")]
+[node name="Goal" parent="." unique_id=2035072841 instance=ExtResource("5_2c3eh")]
 position = Vector2(-580, -206)
 
-[node name="Bouncer" type="Node2D" parent="."]
+[node name="Bouncer" type="Node2D" parent="." unique_id=821313874]
 position = Vector2(-78.00001, 205.00002)
 rotation = -2.374146
 script = ExtResource("6_rq30k")
 anchor = Vector2(200, -70)
 metadata/_custom_type_script = "uid://cp44tbsv6bpu3"
 
-[node name="Text" type="Node2D" parent="."]
+[node name="Text" type="Node2D" parent="." unique_id=1197813307]
 
-[node name="Rope" type="Node2D" parent="."]
+[node name="Rope" type="Node2D" parent="." unique_id=1554756695]
+position = Vector2(105, -60)
 script = ExtResource("7_1ry2v")
 metadata/_custom_type_script = "uid://cjx88jgh8jrrr"

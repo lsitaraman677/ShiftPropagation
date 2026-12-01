@@ -22,7 +22,7 @@ func _ready():
 	$Key.unfreeze()
 	$Gameplay/Camera2D.hide()
 	$Gameplay/Camera2D.input_disabled = true
-	
+	$Key.linear_velocity = Vector2(-400,-100)
 	
 func _process(dt):
 	t += dt
