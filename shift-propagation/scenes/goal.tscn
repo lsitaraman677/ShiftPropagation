@@ -1,6 +1,6 @@
-[gd_scene load_steps=3 format=3 uid="uid://dgmcxtv2ak4js"]
+[gd_scene load_steps=3 format=3 uid="uid://da4rlhqcotgmx"]
 
-[ext_resource type="Texture2D" uid="uid://caumdgv7uqxle" path="res://assets/icon.svg" id="1_6k3qi"]
+[ext_resource type="Texture2D" uid="uid://bm566evl07iip" path="res://assets/image-removebg-preview.png" id="1_jbojv"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0qle8"]
 radius = 46.0
@@ -10,8 +10,8 @@ height = 158.0
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(0, -2.3841858e-07)
-scale = Vector2(0.7109375, 1.2304685)
-texture = ExtResource("1_6k3qi")
+scale = Vector2(0.211, 0.365)
+texture = ExtResource("1_jbojv")
 
 [node name="Area2D" type="Area2D" parent="."]
 
