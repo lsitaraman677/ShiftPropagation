@@ -33,7 +33,13 @@ func _process(dt):
 		first = false
 	
 	if running:
-		return
+		if Input.is_action_just_pressed("spacepressed"):
+			await get_tree().process_frame
+			if get_parent().get_node("Shifter").fact == 1.0:
+				$Camera2D/lever.set_right()
+			else:
+				$Camera2D/lever.set_left()
+			
 	
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		if not clicked:
@@ -138,6 +144,7 @@ func restart_clicked():
 	$Camera2D/Inventory.show()
 	$Camera2D/Restart.hide()
 	$Camera2D/Start.show()
+	$Camera2D/lever.set_center()
 	running = false
 	
 func start_clicked():

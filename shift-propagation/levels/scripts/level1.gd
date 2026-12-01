@@ -6,10 +6,12 @@ var first = true
 var done
 var donet
 
+var keythrow = false
+
 func _ready():
 	$Gameplay.set_inventory_rect($tl.position, $br.position)
 	$Gameplay.set_inventory_rc(1, 1)
-	$Gameplay.add_to_inventory($Bouncer)
+	$Gameplay.add_to_inventory($Platform)
 	var goodluck = $goodluck
 	remove_child(goodluck)
 	$Gameplay/Camera2D.add_child(goodluck)
@@ -19,10 +21,8 @@ func _ready():
 	await get_tree().process_frame
 	await get_tree().process_frame
 	await get_tree().process_frame
-	$Key.unfreeze()
 	$Gameplay/Camera2D.hide()
 	$Gameplay/Camera2D.input_disabled = true
-	$Key.linear_velocity = Vector2(-400,-100)
 	
 func _process(dt):
 	t += dt
@@ -59,7 +59,10 @@ func _process(dt):
 	elif t > 34.5 and t < 34.6:
 		$Gameplay/Camera2D/goodluck.modulate = Color(1.0, 1.0, 1.0, 0.0)
 	
-	
+	if t > 0.5 and not keythrow:
+		$Key.unfreeze()
+		$Key.linear_velocity = Vector2(-240,-400)
+		keythrow = true
 	
 	if t > 6.5 and first:
 		$Gameplay/Camera2D.show()

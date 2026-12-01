@@ -6,28 +6,44 @@ var first = true
 var done
 var donet
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
+var keythrow
+var keypassed
+
+func _ready():
 	$Gameplay.set_inventory_rect($tl.position, $br.position)
 	$Gameplay.set_inventory_rc(1, 2)
 	$Gameplay.add_to_inventory($Bouncer)
-	$Gameplay.add_to_inventory($Rope)
-	#$Gameplay.add_to_inventory($Shifter)
+	$Gameplay.add_to_inventory($Platform)
+	$Label.modulate = Color(1.0, 1.0, 1.0, 0.0)
 	await get_tree().process_frame
 	await get_tree().process_frame
 	await get_tree().process_frame
-	$Key.unfreeze()
 	$Gameplay/Camera2D.hide()
 	$Gameplay/Camera2D.input_disabled = true
-	$Key.linear_velocity = Vector2(500,-100)
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+	
 func _process(dt):
 	t += dt
-	if t > 1.5 and first:
+	
+	if t > 6 and $Key.position.x > -175:
+		keypassed = true
+		
+	if t > 60 and t < 60.5 and not keypassed:
+		$Label.modulate = Color(1.0, 1.0, 1.0, 2*(t-60))
+		
+	if t > 68 and t < 68.5 and not keypassed:
+		$Label.modulate = Color(1.0, 1.0, 1.0, 1-2*(t-68))
+		
+	if t > 68.5 and t < 68.6:
+		$Label.modulate = Color(1.0, 1.0, 1.0, 0.0)
+	
+	if t > 0.5 and not keythrow:
+		$Key.unfreeze()
+		$Key.linear_velocity = Vector2(-300, -240)
+		keythrow = true
+	if t > 6.0 and first:
 		$Gameplay/Camera2D.show()
 		$Gameplay/Camera2D.input_disabled = false
+		$Key.freeze_body()
 		first = false
 	if not first and not done:
 		if $Goal/Area2D.overlaps_area($Key/Area2D):
@@ -40,3 +56,4 @@ func _process(dt):
 	if done:
 		if (t - donet) > 5.0:
 			get_parent().end_level()
+			

@@ -1,6 +1,7 @@
-[gd_scene load_steps=4 format=3 uid="uid://f34fh3uf4tdh"]
+[gd_scene load_steps=5 format=3 uid="uid://f34fh3uf4tdh"]
 
 [ext_resource type="Script" uid="uid://kfq28ujptth0" path="res://scripts/gameplay.gd" id="1_00tan"]
+[ext_resource type="PackedScene" uid="uid://bdsii4dosx26l" path="res://scenes/lever.tscn" id="4_ct7aa"]
 [ext_resource type="PackedScene" uid="uid://cf1236gvaj36b" path="res://scenes/inventory.tscn" id="7_4bh5q"]
 [ext_resource type="Script" uid="uid://j431k6i4b7eq" path="res://scripts/cameramove.gd" id="8_101mb"]
 
@@ -8,7 +9,7 @@
 script = ExtResource("1_00tan")
 
 [node name="Camera2D" type="Camera2D" parent="."]
-z_index = 1
+z_index = 2
 script = ExtResource("8_101mb")
 
 [node name="Inventory" parent="Camera2D" instance=ExtResource("7_4bh5q")]
@@ -34,6 +35,9 @@ offset_bottom = 292.0
 theme_override_font_sizes/font_size = 50
 text = "Restart
 "
+
+[node name="lever" parent="Camera2D" instance=ExtResource("4_ct7aa")]
+position = Vector2(-576, -324)
 
 [connection signal="pressed" from="Camera2D/Start" to="." method="start_clicked"]
 [connection signal="pressed" from="Camera2D/Restart" to="." method="restart_clicked"]

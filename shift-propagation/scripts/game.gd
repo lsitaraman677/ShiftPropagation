@@ -2,12 +2,12 @@ extends Node2D
 
 const prefix = "res://levels/scenes/"
 const suffix = ".tscn"
-const levels = ["level1", "level2", "level3", "level4", "level5", "level6"]
+const levels = ["level1", "level2", "level3", "level4"]
 var scenes = []
-var names = ["Trash", "Trash2", "Trash3", "Trash4", "Trash5", "Trash6"]
+var names = ["Level 1", "Level 2", "Level 3", "Level 4"]
 
 var rows = 2
-var cols = 3
+var cols = 2
 
 var offperc = 0.1
 

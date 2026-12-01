@@ -1,14 +1,25 @@
-[gd_scene load_steps=8 format=3 uid="uid://bsjcq5bogie67"]
+[gd_scene load_steps=12 format=3 uid="uid://bsjcq5bogie67"]
 
 [ext_resource type="Script" uid="uid://rjyscsj8rw6v" path="res://levels/scripts/level1.gd" id="1_7mnrj"]
 [ext_resource type="PackedScene" uid="uid://f34fh3uf4tdh" path="res://scenes/gameplay.tscn" id="2_xlutb"]
 [ext_resource type="Script" uid="uid://blrfdsvksug4j" path="res://scripts/shifter.gd" id="3_nu5d5"]
 [ext_resource type="PackedScene" uid="uid://du2bljn2puxyg" path="res://scenes/key.tscn" id="4_rxopl"]
 [ext_resource type="PackedScene" uid="uid://dgmcxtv2ak4js" path="res://scenes/goal.tscn" id="5_rxopl"]
-[ext_resource type="Script" uid="uid://cp44tbsv6bpu3" path="res://scripts/bouncer.gd" id="6_q64m3"]
+[ext_resource type="Script" uid="uid://qnyx38i8kqa4" path="res://scripts/platform.gd" id="6_q64m3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q64m3"]
 size = Vector2(1175, 112.5)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_q64m3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pa477"]
+size = Vector2(62.3125, 295.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bl05k"]
+size = Vector2(269, 75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dk4fn"]
+size = Vector2(42.625, 194)
 
 [node name="Level1" type="Node2D"]
 script = ExtResource("1_7mnrj")
@@ -16,10 +27,10 @@ script = ExtResource("1_7mnrj")
 [node name="Gameplay" parent="." instance=ExtResource("2_xlutb")]
 
 [node name="tl" type="Node2D" parent="."]
-position = Vector2(-530, -288)
+position = Vector2(-546, -295)
 
 [node name="br" type="Node2D" parent="."]
-position = Vector2(-367, -189)
+position = Vector2(-360, -177)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="."]
 
@@ -34,69 +45,66 @@ offset_right = 590.0
 offset_bottom = 387.0
 
 [node name="Shifter" type="Node2D" parent="."]
-position = Vector2(-195, 225)
+position = Vector2(-197, 196)
+rotation = -0.20943952
 script = ExtResource("3_nu5d5")
 width = 600.0
 pivdist = 35.0
 pivthick = 20.0
+mass = 25.0
 metadata/_custom_type_script = "uid://blrfdsvksug4j"
 
 [node name="Key" parent="." instance=ExtResource("4_rxopl")]
-position = Vector2(378.99997, -150.99998)
+position = Vector2(319, -195)
 rotation = -2.9083776
 
 [node name="Goal" parent="." instance=ExtResource("5_rxopl")]
-position = Vector2(460, -196)
-
-[node name="Bouncer" type="Node2D" parent="."]
-position = Vector2(258, 156)
-script = ExtResource("6_q64m3")
-anchor = Vector2(200, -70)
-metadata/_custom_type_script = "uid://cp44tbsv6bpu3"
+position = Vector2(323, -64)
 
 [node name="Text" type="Node2D" parent="."]
 
 [node name="Label" type="Label" parent="Text"]
-offset_left = -318.0
-offset_top = -268.0
-offset_right = 370.0
-offset_bottom = -171.0
+offset_left = -332.0
+offset_top = -299.0
+offset_right = 140.0
+offset_bottom = -167.0
 theme_override_font_sizes/font_size = 30
-text = "At the top right, you'll find your inventory.
-Drag items from it and place them to help you."
+text = "At the top right, you'll find your
+inventory. Drag items from it
+and place them to help you."
 
 [node name="Label2" type="Label" parent="Text"]
-offset_left = -540.0
-offset_top = -124.0
-offset_right = -144.0
-offset_bottom = 8.0
+offset_left = -539.0
+offset_top = -130.0
+offset_right = -143.0
+offset_bottom = 2.0
 theme_override_font_sizes/font_size = 30
 text = "Press start when you're 
 ready to test. Press restart 
 to return to edit mode."
 
 [node name="Label3" type="Label" parent="Text"]
-offset_left = 307.0
-offset_top = -44.0
-offset_right = 1493.0
-offset_bottom = 53.0
+offset_left = 163.0
+offset_top = 144.0
+offset_right = 1349.0
+offset_bottom = 241.0
 theme_override_font_sizes/font_size = 30
 text = "Use WASD/Arrow keys to scroll so you can see more of the map, like this message!"
 
 [node name="Label4" type="Label" parent="Text"]
-offset_left = -537.0
-offset_top = 17.0
-offset_right = 92.0
-offset_bottom = 114.0
+offset_left = -544.0
+offset_top = 4.0
+offset_right = 85.0
+offset_bottom = 101.0
 theme_override_font_sizes/font_size = 30
 text = "Once you've started, the only thing you can
-do is shift this platform by pressing space."
+do is shift the seesaw by pressing space."
 
 [node name="Label5" type="Label" parent="Text"]
-offset_left = -304.0
-offset_top = -273.0
-offset_right = 325.0
-offset_bottom = -223.0
+offset_left = -409.0
+offset_top = -294.0
+offset_right = 220.0
+offset_bottom = -244.0
 theme_override_font_sizes/font_size = 30
 text = "Your goal: Help Mr. Log retrieve his keys"
 
@@ -107,3 +115,56 @@ offset_right = 158.0
 offset_bottom = 35.0
 theme_override_font_sizes/font_size = 60
 text = "Good Luck!"
+
+[node name="ustat" type="StaticBody2D" parent="."]
+physics_material_override = SubResource("PhysicsMaterial_q64m3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ustat"]
+position = Vector2(222.15625, -45.125)
+shape = SubResource("RectangleShape2D_pa477")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="ustat"]
+position = Vector2(429, -46)
+shape = SubResource("RectangleShape2D_pa477")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="ustat"]
+position = Vector2(326.5, 90)
+shape = SubResource("RectangleShape2D_bl05k")
+
+[node name="ColorRect" type="ColorRect" parent="ustat"]
+offset_left = 190.0
+offset_top = -191.0
+offset_right = 257.0
+offset_bottom = 103.0
+
+[node name="ColorRect2" type="ColorRect" parent="ustat"]
+offset_left = 399.0
+offset_top = -194.0
+offset_right = 459.0
+offset_bottom = 129.0
+
+[node name="ColorRect3" type="ColorRect" parent="ustat"]
+offset_left = 191.0
+offset_top = 51.0
+offset_right = 461.0
+offset_bottom = 130.0
+
+[node name="Platform" type="Node2D" parent="."]
+position = Vector2(424, -281)
+script = ExtResource("6_q64m3")
+width = 150
+initialrot = 0.7644542123735165
+metadata/_custom_type_script = "uid://qnyx38i8kqa4"
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
+position = Vector2(-520, 234)
+rotation = -0.4886922
+shape = SubResource("RectangleShape2D_dk4fn")
+
+[node name="ColorRect" type="ColorRect" parent="StaticBody2D2/CollisionShape2D"]
+offset_left = -22.187632
+offset_top = -97.32785
+offset_right = 20.915274
+offset_bottom = 100.31181

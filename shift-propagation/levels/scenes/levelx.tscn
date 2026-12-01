@@ -1,0 +1,101 @@
+[gd_scene load_steps=11 format=3 uid="uid://bisg8og1s106u"]
+
+[ext_resource type="Script" uid="uid://dl0sfg5s6qfq0" path="res://levels/scripts/levelx.gd" id="1_vw63b"]
+[ext_resource type="PackedScene" uid="uid://f34fh3uf4tdh" path="res://scenes/gameplay.tscn" id="2_1a4wf"]
+[ext_resource type="Script" uid="uid://blrfdsvksug4j" path="res://scripts/shifter.gd" id="3_s82xb"]
+[ext_resource type="Script" uid="uid://cp44tbsv6bpu3" path="res://scripts/bouncer.gd" id="4_61ncg"]
+[ext_resource type="PackedScene" uid="uid://du2bljn2puxyg" path="res://scenes/key.tscn" id="5_gghhu"]
+[ext_resource type="PackedScene" uid="uid://dgmcxtv2ak4js" path="res://scenes/goal.tscn" id="6_xqdg8"]
+[ext_resource type="Script" uid="uid://cjx88jgh8jrrr" path="res://scripts/rope.gd" id="7_2acfr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q64m3"]
+size = Vector2(1175, 112.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0l1ja"]
+size = Vector2(79, 297)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w3f8j"]
+size = Vector2(48, 259)
+
+[node name="Level3" type="Node2D"]
+script = ExtResource("1_vw63b")
+
+[node name="Gameplay" parent="." instance=ExtResource("2_1a4wf")]
+
+[node name="tl" type="Node2D" parent="."]
+position = Vector2(-530, -288)
+
+[node name="br" type="Node2D" parent="."]
+position = Vector2(-367, -189)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(2, 331.25)
+shape = SubResource("RectangleShape2D_q64m3")
+
+[node name="ColorRect" type="ColorRect" parent="StaticBody2D"]
+offset_left = -587.0
+offset_top = 275.0
+offset_right = 590.0
+offset_bottom = 387.0
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
+position = Vector2(-547.5, 126.5)
+shape = SubResource("RectangleShape2D_0l1ja")
+
+[node name="ColorRect" type="ColorRect" parent="StaticBody2D2"]
+offset_left = -587.0
+offset_top = -22.0
+offset_right = -508.0
+offset_bottom = 275.0
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3"]
+position = Vector2(566, 145.5)
+shape = SubResource("RectangleShape2D_w3f8j")
+
+[node name="ColorRect" type="ColorRect" parent="StaticBody2D3"]
+offset_left = 542.0
+offset_top = 16.0
+offset_right = 590.0
+offset_bottom = 275.0
+
+[node name="Shifter" type="Node2D" parent="."]
+position = Vector2(229, 70)
+rotation = -0.5754068
+script = ExtResource("3_s82xb")
+width = 300.0
+height = 10.0
+pivdist = 17.5
+metadata/_custom_type_script = "uid://blrfdsvksug4j"
+
+[node name="Shifter2" type="Node2D" parent="."]
+position = Vector2(-142, 236)
+script = ExtResource("3_s82xb")
+width = 500.0
+pivdist = 35.0
+pivthick = 20.0
+metadata/_custom_type_script = "uid://blrfdsvksug4j"
+
+[node name="Bouncer" type="Node2D" parent="."]
+position = Vector2(-411, -373)
+script = ExtResource("4_61ncg")
+anchor = Vector2(200, 0)
+metadata/_custom_type_script = "uid://cp44tbsv6bpu3"
+
+[node name="Key" parent="." instance=ExtResource("5_gghhu")]
+position = Vector2(-498.00003, -180)
+rotation = -0.6511981
+
+[node name="Goal" parent="." instance=ExtResource("6_xqdg8")]
+position = Vector2(-580, -206)
+
+[node name="Rope" type="Node2D" parent="."]
+position = Vector2(-130, -368)
+script = ExtResource("7_2acfr")
+length = 500.0
+metadata/_custom_type_script = "uid://cjx88jgh8jrrr"

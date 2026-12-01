@@ -68,6 +68,9 @@ var query: PhysicsShapeQueryParameters2D
 
 
 func _ready() -> void:
+	
+	z_index = 1
+	
 	g = ProjectSettings.get_setting("physics/2d/default_gravity")
 	
 	anchor1 = Node2D.new()
@@ -323,8 +326,14 @@ func _draw() -> void:
 	if (curlength - length) > 10:
 		col = Color(1.0, 0.4, 0.4)
 
-	draw_circle(localposes[0], endpointrad, col)
-	draw_circle(localposes[localposes.size() - 1], endpointrad, col)
+	if object1 == null:
+		draw_circle(localposes[0], endpointrad, col)
+	else:
+		draw_circle(localposes[0], endpointrad, Color.GREEN)
+	if object2 == null:
+		draw_circle(localposes[localposes.size() - 1], endpointrad, col)
+	else:
+		draw_circle(localposes[localposes.size() - 1], endpointrad, Color.GREEN)
 	draw_polyline(localposes, col, ropewidth, true)
 
 
