@@ -6,36 +6,35 @@ var bouncers = []
 var clicked = false
 var justclicked = false
 var justreleased = false
+var running = false
+
+var pos_cache = {}
+var rope_cache = {}
+var bouncer_cache = {}
 
 var inventory = false
 
 var holding = null
 
+var first = true
+
 func _ready():
-	stuff.append(get_children()[0])
-	stuff.append(get_children()[1])
-	#stuff.append(get_children()[-2])
-	stuff.append(get_children()[-4])
-	stuff.append(get_children()[-5])
-	stuff.append(get_children()[-2])
-	bouncers.append(get_children()[-2])
+	pass
 	
-	ropes.append(get_children()[0])
-	
-	#$Inventory.add_item(Platform.new())
-	var r = Rope.new()
-	r.length = 400
-	$Camera2D/Inventory.add_item(r)
-	
-	var p = Platform.new()
-	#p.width = 50
-	#p.height = 50
-	$Camera2D/Inventory.add_item(p)
-	
-	$Camera2D/Inventory.add_item($Pin)
-	
+func add_to_inventory(n):
+	$Camera2D/Inventory.add_item(n)
+	$Camera2D/Start.show()
+	$Camera2D/Restart.hide()
 	
 func _process(dt):
+	
+	if first:
+		freeze_objects()
+		first = false
+	
+	if running:
+		return
+	
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		if not clicked:
 			clicked = true
@@ -67,8 +66,6 @@ func _process(dt):
 					if thing.process_click(globalpos):
 						holding = thing
 						break
-		else:
-			print('invie!!')
 	else:
 		if inventory:
 			$Camera2D/Inventory.mouseupdate(get_global_mouse_position())
@@ -81,17 +78,76 @@ func _process(dt):
 		unfreeze_objects()
 
 func freeze_objects():
-	for thing in stuff:
+	for thing in get_effective_stuff():
 		if thing is Rope:
 			continue
-		thing.freeze()
-	print('here')
+		thing.freeze_body()
 		
 func unfreeze_objects():
-	for thing in stuff:
+	for thing in get_effective_stuff():
 		thing.unfreeze()
-	print('here')
-	
+		thing.zero_vels()
+		if thing is Shifter:
+			thing.fact = 0.0
+			
 func set_inventory_rect(p1, p2):
 	$Camera2D/Inventory.position = p1
 	$Camera2D/Inventory/botright.position = p2 - p1
+	
+func set_inventory_rc(r, c):
+	$Camera2D/Inventory.rows = r
+	$Camera2D/Inventory.cols = c
+	
+func cache_current_poses():
+	pos_cache = {}
+	rope_cache = {}
+	bouncer_cache = {}
+	for thing in get_effective_stuff():
+		if thing is Rope:
+			rope_cache[thing] = thing.curpoints.duplicate()
+		elif thing is Bouncer:
+			bouncer_cache[thing] = [thing.global_position, thing.anchor]
+		else:
+			var body = thing.get_rigid_body()
+			pos_cache[thing] = [thing.global_position, thing.global_rotation, body.global_position, body.global_rotation]
+			
+func reset_poses():
+	for thing in get_effective_stuff():
+		if thing is Rope:
+			thing.set_points(rope_cache[thing])
+		elif thing is Bouncer:
+			var cached = bouncer_cache[thing]
+			thing.global_position = cached[0]
+			thing.anchor = cached[1]
+		else:
+			var cached = pos_cache[thing]
+			var body = thing.get_rigid_body()
+			thing.global_position = cached[0]
+			thing.global_rotation = cached[1]
+			body.global_position = cached[2]
+			body.global_rotation = cached[3]
+				
+func restart_clicked():
+	freeze_objects()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	reset_poses()
+	$Camera2D/Inventory.show()
+	$Camera2D/Restart.hide()
+	$Camera2D/Start.show()
+	running = false
+	
+func start_clicked():
+	cache_current_poses()
+	$Camera2D/Inventory.hide()
+	$Camera2D/Start.hide()
+	$Camera2D/Restart.show()
+	unfreeze_objects()
+	running = true
+
+func get_effective_stuff():
+	var res = stuff.duplicate()
+	for i in get_parent().get_children():
+		if i.has_method("freeze_body"):
+			res.append(i)
+	return res

@@ -27,7 +27,7 @@ var fact = 1.0
 		pivthick = value
 		_update_visuals()
 
-var platform: RigidBody2D
+var platform
 var hitbox: CollisionShape2D
 var colorrect: ColorRect
 var colorrect2: ColorRect
@@ -37,6 +37,11 @@ func _ready():
 	platform = RigidBody2D.new()
 	platform.mass = 100
 	platform.freeze_mode = RigidBody2D.FREEZE_MODE_STATIC
+	
+	var rigidbodyscript = GDScript.new()
+	rigidbodyscript.source_code = Globals.noforcefrozen
+	rigidbodyscript.reload()
+	platform.set_script(rigidbodyscript)
 	
 	hitbox = CollisionShape2D.new()
 	hitbox.shape = RectangleShape2D.new()
@@ -111,11 +116,22 @@ func _physics_process(dt):
 	curt += dt
 
 func shift():
+	if fact == 0.0:
+		fact = -1.0
 	fact *= -1
 	curt = 0.0
 	
-func freeze():
+func freeze_body():
 	platform.freeze = true
 
 func unfreeze():
 	platform.freeze = false
+	
+func get_rigid_body():
+	return platform
+
+func zero_vels():
+	platform.linear_velocity = Vector2.ZERO
+	platform.angular_velocity = 0.0
+	PhysicsServer2D.body_set_state(platform.get_rid(), PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY, Vector2.ZERO)
+	PhysicsServer2D.body_set_state(platform.get_rid(), PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY, 0.0)

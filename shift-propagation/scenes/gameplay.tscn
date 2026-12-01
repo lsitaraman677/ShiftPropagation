@@ -1,77 +1,39 @@
-[gd_scene load_steps=11 format=3 uid="uid://f34fh3uf4tdh"]
+[gd_scene load_steps=4 format=3 uid="uid://f34fh3uf4tdh"]
 
 [ext_resource type="Script" uid="uid://kfq28ujptth0" path="res://scripts/gameplay.gd" id="1_00tan"]
-[ext_resource type="Script" uid="uid://cjx88jgh8jrrr" path="res://scripts/rope.gd" id="2_l1v76"]
-[ext_resource type="PackedScene" uid="uid://fkyifsa2v16m" path="res://scenes/box.tscn" id="3_l1v76"]
-[ext_resource type="Script" uid="uid://blrfdsvksug4j" path="res://scripts/shifter.gd" id="4_ct7aa"]
-[ext_resource type="Script" uid="uid://qnyx38i8kqa4" path="res://scripts/platform.gd" id="5_ocj2s"]
-[ext_resource type="PackedScene" uid="uid://c3506j03m4tru" path="res://scenes/pin.tscn" id="6_din8e"]
 [ext_resource type="PackedScene" uid="uid://cf1236gvaj36b" path="res://scenes/inventory.tscn" id="7_4bh5q"]
 [ext_resource type="Script" uid="uid://j431k6i4b7eq" path="res://scripts/cameramove.gd" id="8_101mb"]
-[ext_resource type="Script" uid="uid://cp44tbsv6bpu3" path="res://scripts/bouncer.gd" id="8_e124b"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ct7aa"]
-size = Vector2(1302.5, 65.5)
 
 [node name="Gameplay" type="Node2D"]
 script = ExtResource("1_00tan")
 
-[node name="Rope" type="Node2D" parent="."]
-position = Vector2(496, 276)
-script = ExtResource("2_l1v76")
-length = 500.0
-baumgarte = 0.1
-metadata/_custom_type_script = "uid://cjx88jgh8jrrr"
-
-[node name="Box" parent="." instance=ExtResource("3_l1v76")]
-position = Vector2(823, 227)
-width = 50
-height = 50
-
-[node name="StaticBody2D" type="StaticBody2D" parent="."]
-position = Vector2(606, 606)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
-position = Vector2(0, 14.75)
-shape = SubResource("RectangleShape2D_ct7aa")
-
-[node name="ColorRect" type="ColorRect" parent="StaticBody2D"]
-offset_left = -652.0
-offset_top = -18.0
-offset_right = 651.0
-offset_bottom = 47.0
-
-[node name="Shifter" type="Node2D" parent="."]
-position = Vector2(360, 533)
-script = ExtResource("4_ct7aa")
-width = 500.0
-pivdist = 25.0
-pivthick = 20.0
-metadata/_custom_type_script = "uid://blrfdsvksug4j"
-
-[node name="Platform" type="Node2D" parent="."]
-position = Vector2(400, 382)
-script = ExtResource("5_ocj2s")
-metadata/_custom_type_script = "uid://qnyx38i8kqa4"
-
-[node name="Pin" parent="." instance=ExtResource("6_din8e")]
-rad = 30.0
-
-[node name="Bouncer" type="Node2D" parent="."]
-position = Vector2(700, 404)
-script = ExtResource("8_e124b")
-anchor = Vector2(200, 0)
-metadata/_custom_type_script = "uid://cp44tbsv6bpu3"
-
 [node name="Camera2D" type="Camera2D" parent="."]
+z_index = 1
 script = ExtResource("8_101mb")
 
 [node name="Inventory" parent="Camera2D" instance=ExtResource("7_4bh5q")]
-z_index = 1
 position = Vector2(-529, -284)
 nodename = "botright"
-rows = 1
-cols = 3
 
 [node name="botright" type="Node2D" parent="Camera2D/Inventory"]
 position = Vector2(419, 84)
+
+[node name="Start" type="Button" parent="Camera2D"]
+offset_left = 357.0
+offset_top = 215.0
+offset_right = 518.0
+offset_bottom = 292.0
+theme_override_font_sizes/font_size = 50
+text = "Start"
+
+[node name="Restart" type="Button" parent="Camera2D"]
+offset_left = 332.0
+offset_top = 215.0
+offset_right = 537.0
+offset_bottom = 292.0
+theme_override_font_sizes/font_size = 50
+text = "Restart
+"
+
+[connection signal="pressed" from="Camera2D/Start" to="." method="start_clicked"]
+[connection signal="pressed" from="Camera2D/Restart" to="." method="restart_clicked"]

@@ -4,6 +4,3 @@
 
 [node name="Inventory" type="Node2D"]
 script = ExtResource("1_qw0r6")
-nodename = null
-rows = null
-cols = null

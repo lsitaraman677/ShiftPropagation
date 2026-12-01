@@ -35,7 +35,7 @@ func add_item(newnode):
 		parent.remove_child(newnode)
 	add_child(newnode)
 	newnode.position = Vector2(400, 400)
-	newnode.freeze()
+	newnode.freeze_body()
 	newnode.disable_collision()
 	prerect = newnode.get_bound_rect() # x, y, w, h
 	var scalew = w / prerect[2]
@@ -96,8 +96,8 @@ func process_click(clickloc):
 	var hf = (botright.global_position.y - global_position.y) / rows
 	var r = int(loc.y / hf)
 	var c = int(loc.x / wf)
-	print(r, ' ', c)
 	if loc.x < 0 or loc.y < 0 or r >= rows or c >= cols:
+		print('asfd')
 		return false
 	var idx = r * cols + c
 	if idx >= len(items):
@@ -140,3 +140,6 @@ func release():
 		holding.position = startpos
 		holding.modulate = Color(1.0, 1.0, 1.0)
 		holding.disable_collision()
+		
+func start_pressed():
+	get_parent().get_parent().start_clicked()

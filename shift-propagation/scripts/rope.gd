@@ -124,7 +124,7 @@ func unfreeze() -> void:
 	paused = false
 
 
-func freeze() -> void:
+func freeze_body() -> void:
 	paused = true
 
 
@@ -464,4 +464,11 @@ func disable_collision():
 
 func enable_collision():
 	start_display()
+	
+func set_points(val):
+	curpoints = val.duplicate()
+	zero_vels()
+	
+func zero_vels():
+	prevpoints = curpoints.duplicate()
 	

@@ -54,6 +54,11 @@ func _draw():
 	pivot.node_a = pivot.get_path_to(rigidbody)
 	pivot.node_b = pivot.get_path_to(dummystatic)
 	
+	var rigidbodyscript = GDScript.new()
+	rigidbodyscript.source_code = Globals.noforcefrozen
+	rigidbodyscript.reload()
+	rigidbody.set_script(rigidbodyscript)
+	
 	a2d = Area2D.new()
 	add_child(a2d)
 	var a2d_rect = CollisionShape2D.new()
@@ -153,7 +158,7 @@ func is_point_in_collision_shape(global_pt: Vector2, col_shape: CollisionShape2D
 			return true
 	return false
 	
-func freeze():
+func freeze_body():
 	rigidbody.freeze = true
 	
 func unfreeze():
@@ -203,3 +208,11 @@ func disable_collision():
 func enable_collision():
 	rigidbody.collision_layer = 1
 	
+func get_rigid_body():
+	return rigidbody
+	
+func zero_vels():
+	rigidbody.linear_velocity = Vector2.ZERO
+	rigidbody.angular_velocity = 0.0
+	PhysicsServer2D.body_set_state(rigidbody.get_rid(), PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY, Vector2.ZERO)
+	PhysicsServer2D.body_set_state(rigidbody.get_rid(), PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY, 0.0)

@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://bv6qtpd4rsifx"]
+
+[ext_resource type="Script" uid="uid://chpl5lopjkxf5" path="res://scripts/key.gd" id="1_fttkb"]
+[ext_resource type="Texture2D" uid="uid://caumdgv7uqxle" path="res://assets/icon.svg" id="2_wy8tx"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fttkb"]
+resource_local_to_scene = true
+radius = 15.0
+height = 36.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_k4l57"]
+resource_local_to_scene = true
+
+[node name="Key" type="RigidBody2D"]
+mass = 0.1
+script = ExtResource("1_fttkb")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.2265625, 0.2265625)
+texture = ExtResource("2_wy8tx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_fttkb")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_k4l57")

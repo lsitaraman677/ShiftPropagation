@@ -55,7 +55,7 @@ func valid_pos(ropes = null, bouncers = null):
 	var bodies = $Area2D.get_overlapping_bodies()
 	return len(bodies) < 2
 
-func freeze():
+func freeze_body():
 	pass
 	
 func unfreeze():

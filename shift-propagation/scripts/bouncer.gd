@@ -101,7 +101,7 @@ func _rebuild_preview() -> void:
 func unfreeze() -> void:
 	paused = false
 
-func freeze() -> void:
+func freeze_body() -> void:
 	paused = true
 
 func _physics_process(dt: float) -> void:
@@ -236,6 +236,15 @@ func get_bound_rect():
 		maxy = 0
 	return [minx, miny, (maxx - minx), (maxy - miny)]
 	
-func valid_pos(dummy = 0):
+func valid_pos(dummy = 0, dumm2 = 0):
 	var bodies = a2d.get_overlapping_bodies()
 	return len(bodies) == 0
+
+func disable_collision():
+	display_only = true
+	
+func enable_collision():
+	display_only = false
+
+func zero_vels():
+	prevpoints = curpoints.duplicate()
