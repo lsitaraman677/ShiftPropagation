@@ -40,6 +40,24 @@ func _process(dt):
 		$Text/Label2.modulate = Color(1.0, 1.0, 1.0, 2*(t-9))
 	elif t > 11 and t < 11.5:
 		$Text/Label4.modulate = Color(1.0, 1.0, 1.0, 2*(t-11))
+	elif t > 15 and t < 15.5:
+		$Text/Label2.modulate = Color(1.0, 1.0, 1.0, 1-2*(t-15))
+		$Text/Label4.modulate = Color(1.0, 1.0, 1.0, 1-2*(t-15))
+	elif t > 15.5 and t < 16:
+		$Gameplay/Camera2D.input_disabled = false
+		$Text/Label2.modulate = Color(1.0, 1.0, 1.0, 0.0)
+		$Text/Label4.modulate = Color(1.0, 1.0, 1.0, 0.0)
+		$Text/Label3.modulate = Color(1.0, 1.0, 1.0, 2*(t-15.5))
+	elif t > 20.5 and t < 21:
+		$Text/Label3.modulate = Color(1.0, 1.0, 1.0, 1-2*(t-20.5))
+	elif t > 21 and t < 21.5:
+		$Text/Label3.modulate = Color(1.0, 1.0, 1.0, 0.0)
+		$Gameplay/Camera2D/goodluck.modulate = Color(1.0, 1.0, 1.0, 2*(t-21))
+	elif t > 23 and t < 23.5:
+		$Gameplay/Camera2D/goodluck.modulate = Color(1.0, 1.0, 1.0, 1-2*(t-23))
+	elif t > 23.5 and t < 23.6:
+		$Gameplay/Camera2D/goodluck.modulate = Color(1.0, 1.0, 1.0, 0.0)
+	
 	
 	
 	if t > 4.5 and first:
