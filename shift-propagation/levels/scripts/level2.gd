@@ -10,7 +10,7 @@ func _ready():
 	$Gameplay.set_inventory_rect($tl.position, $br.position)
 	$Gameplay.set_inventory_rc(1, 2)
 	$Gameplay.add_to_inventory($Bouncer)
-	$Gameplay.add_to_inventory($Bouncer2)
+	$Gameplay.add_to_inventory($Platform)
 	await get_tree().process_frame
 	await get_tree().process_frame
 	await get_tree().process_frame

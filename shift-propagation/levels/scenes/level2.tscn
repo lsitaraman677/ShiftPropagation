@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://f34fh3uf4tdh" path="res://scenes/gameplay.tscn" id="2_8xtmg"]
 [ext_resource type="Script" uid="uid://blrfdsvksug4j" path="res://scripts/shifter.gd" id="3_kagfc"]
 [ext_resource type="PackedScene" uid="uid://du2bljn2puxyg" path="res://scenes/key.tscn" id="4_dgll1"]
-[ext_resource type="PackedScene" uid="uid://dgmcxtv2ak4js" path="res://scenes/goal.tscn" id="5_demmj"]
+[ext_resource type="PackedScene" uid="uid://da4rlhqcotgmx" path="res://scenes/goal.tscn" id="5_demmj"]
 [ext_resource type="Script" uid="uid://cp44tbsv6bpu3" path="res://scripts/bouncer.gd" id="6_ifi2h"]
 [ext_resource type="Script" uid="uid://qnyx38i8kqa4" path="res://scripts/platform.gd" id="7_8xtmg"]
 [ext_resource type="PackedScene" uid="uid://fkyifsa2v16m" path="res://scenes/box.tscn" id="8_kagfc"]
@@ -12,13 +12,14 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q64m3"]
 size = Vector2(1175, 112.5)
 
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_kagfc"]
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8xtmg"]
-size = Vector2(252.25, 253)
+size = Vector2(252.25, 188.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kagfc"]
 size = Vector2(108, 114)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dgll1"]
+size = Vector2(97.906906, 43.95514)
 
 [node name="Level2" type="Node2D"]
 script = ExtResource("1_o7xhg")
@@ -50,12 +51,12 @@ script = ExtResource("3_kagfc")
 width = 600.0
 pivdist = 35.0
 pivthick = 20.0
+mass = 10.0
 metadata/_custom_type_script = "uid://blrfdsvksug4j"
 
 [node name="Key" parent="." instance=ExtResource("4_dgll1")]
-position = Vector2(-349, 18)
-physics_material_override = SubResource("PhysicsMaterial_kagfc")
-gravity_scale = 0.5
+position = Vector2(-328, 101)
+gravity_scale = 0.3
 
 [node name="Goal" parent="." instance=ExtResource("5_demmj")]
 position = Vector2(460, -196)
@@ -69,19 +70,19 @@ metadata/_custom_type_script = "uid://cp44tbsv6bpu3"
 [node name="StaticBody2D2" type="StaticBody2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
-position = Vector2(-332.125, 182)
+position = Vector2(-332, 234)
 shape = SubResource("RectangleShape2D_8xtmg")
 
 [node name="ColorRect" type="ColorRect" parent="StaticBody2D2"]
 offset_left = -457.0
-offset_top = 55.0
+offset_top = 140.0
 offset_right = -206.0
-offset_bottom = 314.0
+offset_bottom = 334.0
 
 [node name="Platform" type="Node2D" parent="."]
-position = Vector2(-384, -61)
+position = Vector2(-330, -84)
 script = ExtResource("7_8xtmg")
-width = 200
+width = 400
 initialrot = -1.3089969389957472
 metadata/_custom_type_script = "uid://qnyx38i8kqa4"
 
@@ -90,12 +91,6 @@ position = Vector2(-156, 145)
 mass = 0.2
 width = 50
 height = 50
-
-[node name="Bouncer2" type="Node2D" parent="."]
-position = Vector2(105, -34)
-script = ExtResource("6_ifi2h")
-anchor = Vector2(200, -80)
-metadata/_custom_type_script = "uid://cp44tbsv6bpu3"
 
 [node name="StaticBody2D3" type="StaticBody2D" parent="."]
 
@@ -108,3 +103,17 @@ offset_left = 421.0
 offset_top = 168.0
 offset_right = 530.0
 offset_bottom = 286.0
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="."]
+position = Vector2(-323, 131)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4"]
+position = Vector2(-5.1342773, 20.714508)
+rotation = 0.12217305
+shape = SubResource("RectangleShape2D_dgll1")
+
+[node name="ColorRect" type="ColorRect" parent="StaticBody2D4/CollisionShape2D"]
+offset_left = -48.536472
+offset_top = -21.614517
+offset_right = 50.115032
+offset_bottom = 23.386612

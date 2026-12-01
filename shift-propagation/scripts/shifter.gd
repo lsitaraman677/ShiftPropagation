@@ -26,6 +26,8 @@ var fact = 1.0
 	set(value):
 		pivthick = value
 		_update_visuals()
+		
+@export var mass: float = 100
 
 var platform
 var hitbox: CollisionShape2D
@@ -35,7 +37,7 @@ var colorrect2: ColorRect
 func _ready():
 	var dummystatic = StaticBody2D.new()
 	platform = RigidBody2D.new()
-	platform.mass = 100
+	platform.mass = mass
 	platform.freeze_mode = RigidBody2D.FREEZE_MODE_STATIC
 	
 	var rigidbodyscript = GDScript.new()
