@@ -43,6 +43,20 @@ height = 10.0
 pivdist = 17.5
 metadata/_custom_type_script = "uid://blrfdsvksug4j"
 
+[node name="Shifter2" type="Node2D" parent="." unique_id=1337856269]
+position = Vector2(-142, 236)
+script = ExtResource("3_m6r0u")
+width = 500.0
+pivdist = 35.0
+pivthick = 20.0
+metadata/_custom_type_script = "uid://blrfdsvksug4j"
+
+[node name="Bouncer" type="Node2D" parent="." unique_id=684224435]
+position = Vector2(-411, -373)
+script = ExtResource("6_rq30k")
+anchor = Vector2(200, 0)
+metadata/_custom_type_script = "uid://cp44tbsv6bpu3"
+
 [node name="Key" parent="." unique_id=1678921544 instance=ExtResource("4_4vk71")]
 position = Vector2(-498.00003, -180)
 rotation = -0.6511981
@@ -50,16 +64,8 @@ rotation = -0.6511981
 [node name="Goal" parent="." unique_id=2035072841 instance=ExtResource("5_2c3eh")]
 position = Vector2(-580, -206)
 
-[node name="Bouncer" type="Node2D" parent="." unique_id=821313874]
-position = Vector2(-78.00001, 205.00002)
-rotation = -2.374146
-script = ExtResource("6_rq30k")
-anchor = Vector2(200, -70)
-metadata/_custom_type_script = "uid://cp44tbsv6bpu3"
-
-[node name="Text" type="Node2D" parent="." unique_id=1197813307]
-
-[node name="Rope" type="Node2D" parent="." unique_id=1554756695]
-position = Vector2(105, -60)
+[node name="Rope" type="Node2D" parent="." unique_id=549268237]
+position = Vector2(-130, -368)
 script = ExtResource("7_1ry2v")
+length = 1000.0
 metadata/_custom_type_script = "uid://cjx88jgh8jrrr"

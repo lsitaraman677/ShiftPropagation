@@ -1,19 +1,19 @@
-[gd_scene load_steps=3 format=3 uid="uid://da4rlhqcotgmx"]
+[gd_scene format=3 uid="uid://dgmcxtv2ak4js"]
 
 [ext_resource type="Texture2D" uid="uid://bm566evl07iip" path="res://assets/image-removebg-preview.png" id="1_jbojv"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0qle8"]
 radius = 46.0
-height = 158.0
+height = 202.0
 
-[node name="Goal" type="Node2D"]
+[node name="Goal" type="Node2D" unique_id=1930336411]
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2137633310]
 position = Vector2(0, -2.3841858e-07)
 scale = Vector2(0.211, 0.365)
 texture = ExtResource("1_jbojv")
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="Area2D" type="Area2D" parent="." unique_id=1888489423]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=290285057]
 shape = SubResource("CapsuleShape2D_0qle8")

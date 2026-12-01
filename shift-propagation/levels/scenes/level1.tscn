@@ -1,39 +1,39 @@
-[gd_scene load_steps=8 format=3 uid="uid://bsjcq5bogie67"]
+[gd_scene format=3 uid="uid://bsjcq5bogie67"]
 
 [ext_resource type="Script" uid="uid://rjyscsj8rw6v" path="res://levels/scripts/level1.gd" id="1_7mnrj"]
 [ext_resource type="PackedScene" uid="uid://f34fh3uf4tdh" path="res://scenes/gameplay.tscn" id="2_xlutb"]
 [ext_resource type="Script" uid="uid://blrfdsvksug4j" path="res://scripts/shifter.gd" id="3_nu5d5"]
-[ext_resource type="PackedScene" uid="uid://bv6qtpd4rsifx" path="res://scenes/key.tscn" id="4_rxopl"]
+[ext_resource type="PackedScene" uid="uid://du2bljn2puxyg" path="res://scenes/key.tscn" id="4_rxopl"]
 [ext_resource type="PackedScene" uid="uid://dgmcxtv2ak4js" path="res://scenes/goal.tscn" id="5_rxopl"]
 [ext_resource type="Script" uid="uid://cp44tbsv6bpu3" path="res://scripts/bouncer.gd" id="6_q64m3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q64m3"]
 size = Vector2(1175, 112.5)
 
-[node name="Level1" type="Node2D"]
+[node name="Level1" type="Node2D" unique_id=1150619747]
 script = ExtResource("1_7mnrj")
 
-[node name="Gameplay" parent="." instance=ExtResource("2_xlutb")]
+[node name="Gameplay" parent="." unique_id=467847848 instance=ExtResource("2_xlutb")]
 
-[node name="tl" type="Node2D" parent="."]
+[node name="tl" type="Node2D" parent="." unique_id=1347770997]
 position = Vector2(-530, -288)
 
-[node name="br" type="Node2D" parent="."]
+[node name="br" type="Node2D" parent="." unique_id=1228273026]
 position = Vector2(-367, -189)
 
-[node name="StaticBody2D" type="StaticBody2D" parent="."]
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2110419701]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=2132819055]
 position = Vector2(2, 331.25)
 shape = SubResource("RectangleShape2D_q64m3")
 
-[node name="ColorRect" type="ColorRect" parent="StaticBody2D"]
+[node name="ColorRect" type="ColorRect" parent="StaticBody2D" unique_id=12715161]
 offset_left = -587.0
 offset_top = 275.0
 offset_right = 590.0
 offset_bottom = 387.0
 
-[node name="Shifter" type="Node2D" parent="."]
+[node name="Shifter" type="Node2D" parent="." unique_id=45664188]
 position = Vector2(-195, 225)
 script = ExtResource("3_nu5d5")
 width = 600.0
@@ -41,20 +41,22 @@ pivdist = 35.0
 pivthick = 20.0
 metadata/_custom_type_script = "uid://blrfdsvksug4j"
 
-[node name="Key" parent="." instance=ExtResource("4_rxopl")]
+[node name="Key" parent="." unique_id=1738566884 instance=ExtResource("4_rxopl")]
+position = Vector2(378.99997, -150.99998)
+rotation = -2.9083776
 
-[node name="Goal" parent="." instance=ExtResource("5_rxopl")]
+[node name="Goal" parent="." unique_id=960323918 instance=ExtResource("5_rxopl")]
 position = Vector2(460, -196)
 
-[node name="Bouncer" type="Node2D" parent="."]
+[node name="Bouncer" type="Node2D" parent="." unique_id=1316133720]
 position = Vector2(258, 156)
 script = ExtResource("6_q64m3")
 anchor = Vector2(200, -70)
 metadata/_custom_type_script = "uid://cp44tbsv6bpu3"
 
-[node name="Text" type="Node2D" parent="."]
+[node name="Text" type="Node2D" parent="." unique_id=620670154]
 
-[node name="Label" type="Label" parent="Text"]
+[node name="Label" type="Label" parent="Text" unique_id=21206165]
 offset_left = -318.0
 offset_top = -268.0
 offset_right = 370.0
@@ -63,7 +65,7 @@ theme_override_font_sizes/font_size = 30
 text = "At the top right, you'll find your inventory.
 Drag items from it and place them to help you."
 
-[node name="Label2" type="Label" parent="Text"]
+[node name="Label2" type="Label" parent="Text" unique_id=1237560501]
 offset_left = -539.0
 offset_top = -87.0
 offset_right = -143.0
@@ -73,7 +75,7 @@ text = "Press start when you're
 ready to test. Press restart 
 to return to edit mode."
 
-[node name="Label3" type="Label" parent="Text"]
+[node name="Label3" type="Label" parent="Text" unique_id=1796572977]
 offset_left = 373.0
 offset_top = -55.0
 offset_right = 1551.0
@@ -81,7 +83,7 @@ offset_bottom = 42.0
 theme_override_font_sizes/font_size = 30
 text = "Use WASD/Arrow keys to scroll so you can see more of the map, like this message!"
 
-[node name="Label4" type="Label" parent="Text"]
+[node name="Label4" type="Label" parent="Text" unique_id=8559069]
 offset_left = -499.0
 offset_top = 65.0
 offset_right = 130.0
@@ -90,7 +92,7 @@ theme_override_font_sizes/font_size = 30
 text = "Once you've started, the only thing you can
 do is shift this platform by pressing space."
 
-[node name="Label5" type="Label" parent="Text"]
+[node name="Label5" type="Label" parent="Text" unique_id=995252263]
 offset_left = -304.0
 offset_top = -273.0
 offset_right = 325.0
@@ -98,7 +100,7 @@ offset_bottom = -223.0
 theme_override_font_sizes/font_size = 30
 text = "Your goal: Help Mr. Log retrieve his keys"
 
-[node name="goodluck" type="Label" parent="."]
+[node name="goodluck" type="Label" parent="." unique_id=942655404]
 offset_left = -163.0
 offset_top = -48.0
 offset_right = 158.0

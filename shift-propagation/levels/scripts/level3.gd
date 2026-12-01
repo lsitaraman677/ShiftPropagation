@@ -9,20 +9,23 @@ var donet
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$Gameplay.set_inventory_rect($tl.position, $br.position)
-	$Gameplay.set_inventory_rc(3, 3)
+	$Gameplay.set_inventory_rc(1, 2)
 	$Gameplay.add_to_inventory($Bouncer)
 	$Gameplay.add_to_inventory($Rope)
 	#$Gameplay.add_to_inventory($Shifter)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	await get_tree().process_frame
 	$Key.unfreeze()
 	$Gameplay/Camera2D.hide()
 	$Gameplay/Camera2D.input_disabled = true
-	$Key.linear_velocity = Vector2(400,-100)
+	$Key.linear_velocity = Vector2(500,-100)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(dt):
 	t += dt
-	if t > 4.5 and first:
+	if t > 1.5 and first:
 		$Gameplay/Camera2D.show()
 		#$Gameplay/Camera2D.input_disabled = false
 		first = false
