@@ -28,34 +28,34 @@ func _process(dt):
 	t += dt
 	if t > 1.5 and t < 2:
 		$Text/Label5.modulate = Color(1.0, 1.0, 1.0, 2*(t-1.5))
-	elif t > 4 and t < 4.5:
-		$Text/Label5.modulate = Color(1.0, 1.0, 1.0, 1-2*(t - 4))
-	elif t > 4.5 and t < 5.5:
+	elif t > 6 and t < 6.5:
+		$Text/Label5.modulate = Color(1.0, 1.0, 1.0, 1-2*(t - 6))
+	elif t > 6.5 and t < 7.5:
 		$Text/Label5.modulate = Color(1.0, 1.0, 1.0, 0.0)
-		$Text/Label.modulate = Color(1.0, 1.0, 1.0, 2*(t-4.5))
-	elif t > 8.5 and t < 9:
-		$Text/Label.modulate = Color(1.0, 1.0, 1.0, 1-2*(t-8.5))
-	elif t > 9 and t < 9.5:		
+		$Text/Label.modulate = Color(1.0, 1.0, 1.0, 2*(t-6.5))
+	elif t > 11.5 and t < 12:
+		$Text/Label.modulate = Color(1.0, 1.0, 1.0, 1-2*(t-11.5))
+	elif t > 12 and t < 12.5:		
 		$Text/Label.modulate = Color(1.0, 1.0, 1.0, 0.0)
-		$Text/Label2.modulate = Color(1.0, 1.0, 1.0, 2*(t-9))
-	elif t > 11 and t < 11.5:
-		$Text/Label4.modulate = Color(1.0, 1.0, 1.0, 2*(t-11))
-	elif t > 15 and t < 15.5:
-		$Text/Label2.modulate = Color(1.0, 1.0, 1.0, 1-2*(t-15))
-		$Text/Label4.modulate = Color(1.0, 1.0, 1.0, 1-2*(t-15))
-	elif t > 15.5 and t < 16:
+		$Text/Label2.modulate = Color(1.0, 1.0, 1.0, 2*(t-12))
+	elif t > 17 and t < 17.5:
+		$Text/Label4.modulate = Color(1.0, 1.0, 1.0, 2*(t-17))
+	elif t > 22 and t < 22.5:
+		$Text/Label2.modulate = Color(1.0, 1.0, 1.0, 1-2*(t-22))
+		$Text/Label4.modulate = Color(1.0, 1.0, 1.0, 1-2*(t-22))
+	elif t > 22.5 and t < 23:
 		$Gameplay/Camera2D.input_disabled = false
 		$Text/Label2.modulate = Color(1.0, 1.0, 1.0, 0.0)
 		$Text/Label4.modulate = Color(1.0, 1.0, 1.0, 0.0)
-		$Text/Label3.modulate = Color(1.0, 1.0, 1.0, 2*(t-15.5))
-	elif t > 20.5 and t < 21:
-		$Text/Label3.modulate = Color(1.0, 1.0, 1.0, 1-2*(t-20.5))
-	elif t > 21 and t < 21.5:
+		$Text/Label3.modulate = Color(1.0, 1.0, 1.0, 2*(t-22.5))
+	elif t > 27.5 and t < 28:
+		$Text/Label3.modulate = Color(1.0, 1.0, 1.0, 1-2*(t-27.5))
+	elif t > 28 and t < 28.5:
 		$Text/Label3.modulate = Color(1.0, 1.0, 1.0, 0.0)
-		$Gameplay/Camera2D/goodluck.modulate = Color(1.0, 1.0, 1.0, 2*(t-21))
-	elif t > 23 and t < 23.5:
-		$Gameplay/Camera2D/goodluck.modulate = Color(1.0, 1.0, 1.0, 1-2*(t-23))
-	elif t > 23.5 and t < 23.6:
+		$Gameplay/Camera2D/goodluck.modulate = Color(1.0, 1.0, 1.0, 2*(t-28))
+	elif t > 33 and t < 33.5:
+		$Gameplay/Camera2D/goodluck.modulate = Color(1.0, 1.0, 1.0, 1-2*(t-33))
+	elif t > 33.5 and t < 33.6:
 		$Gameplay/Camera2D/goodluck.modulate = Color(1.0, 1.0, 1.0, 0.0)
 	
 	
