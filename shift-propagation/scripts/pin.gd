@@ -67,6 +67,12 @@ func get_bound_rect():
 func iampin():
 	pass
 
+func zero_vels():
+	pass
+	
+func get_rigid_body():
+	return self
+
 func disable_collision():
 	$StaticBody2D.collision_layer = 0
 

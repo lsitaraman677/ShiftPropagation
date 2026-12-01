@@ -6,6 +6,8 @@ var first = true
 var done
 var donet
 
+var keythrow
+
 func _ready():
 	$Gameplay.set_inventory_rect($tl.position, $br.position)
 	$Gameplay.set_inventory_rc(1, 2)
@@ -14,15 +16,19 @@ func _ready():
 	await get_tree().process_frame
 	await get_tree().process_frame
 	await get_tree().process_frame
-	$Key.unfreeze()
 	$Gameplay/Camera2D.hide()
 	$Gameplay/Camera2D.input_disabled = true
 	
 func _process(dt):
 	t += dt
-	if t > 1.5 and first:
+	if t > 0.5 and not keythrow:
+		$Key.unfreeze()
+		$Key.linear_velocity = Vector2(-300, -276)
+		keythrow = true
+	if t > 6.0 and first:
 		$Gameplay/Camera2D.show()
 		$Gameplay/Camera2D.input_disabled = false
+		$Key.freeze_body()
 		first = false
 	if not first and not done:
 		if $Goal/Area2D.overlaps_area($Key/Area2D):

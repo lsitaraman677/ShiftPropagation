@@ -55,7 +55,7 @@ mass = 10.0
 metadata/_custom_type_script = "uid://blrfdsvksug4j"
 
 [node name="Key" parent="." instance=ExtResource("4_dgll1")]
-position = Vector2(-328, 101)
+position = Vector2(381, -201)
 gravity_scale = 0.3
 
 [node name="Goal" parent="." instance=ExtResource("5_demmj")]

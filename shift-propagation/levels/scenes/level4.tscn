@@ -1,0 +1,102 @@
+[gd_scene load_steps=11 format=3 uid="uid://dg6li1ihjcalv"]
+
+[ext_resource type="Script" uid="uid://c7bttvqnshiwq" path="res://levels/scripts/level4.gd" id="1_5n5v5"]
+[ext_resource type="PackedScene" uid="uid://f34fh3uf4tdh" path="res://scenes/gameplay.tscn" id="2_vot37"]
+[ext_resource type="Script" uid="uid://blrfdsvksug4j" path="res://scripts/shifter.gd" id="3_ij7rb"]
+[ext_resource type="PackedScene" uid="uid://du2bljn2puxyg" path="res://scenes/key.tscn" id="4_w1m3v"]
+[ext_resource type="PackedScene" uid="uid://da4rlhqcotgmx" path="res://scenes/goal.tscn" id="5_r71sk"]
+[ext_resource type="PackedScene" uid="uid://c3506j03m4tru" path="res://scenes/pin.tscn" id="7_5n5v5"]
+[ext_resource type="Script" uid="uid://qnyx38i8kqa4" path="res://scripts/platform.gd" id="7_cax0e"]
+[ext_resource type="Script" uid="uid://cjx88jgh8jrrr" path="res://scripts/rope.gd" id="8_vot37"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ij7rb"]
+size = Vector2(1768, 135.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w1m3v"]
+size = Vector2(32, 422.5)
+
+[node name="Level4" type="Node2D"]
+script = ExtResource("1_5n5v5")
+
+[node name="Gameplay" parent="." instance=ExtResource("2_vot37")]
+
+[node name="tl" type="Node2D" parent="."]
+position = Vector2(-544, -296)
+
+[node name="br" type="Node2D" parent="."]
+position = Vector2(-205, -144)
+
+[node name="Shifter" type="Node2D" parent="."]
+position = Vector2(362, 250)
+script = ExtResource("3_ij7rb")
+width = 750.0
+pivdist = 35.0
+pivthick = 20.0
+mass = 150.0
+metadata/_custom_type_script = "uid://blrfdsvksug4j"
+
+[node name="Key" parent="." instance=ExtResource("4_w1m3v")]
+position = Vector2(-236, -320)
+gravity_scale = 0.3
+
+[node name="Goal" parent="." instance=ExtResource("5_r71sk")]
+position = Vector2(-265, -216)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(122, 365.25)
+shape = SubResource("RectangleShape2D_ij7rb")
+
+[node name="ColorRect" type="ColorRect" parent="StaticBody2D"]
+offset_left = -763.0
+offset_top = 297.0
+offset_right = 1006.0
+offset_bottom = 433.0
+
+[node name="Platform2" type="Node2D" parent="."]
+position = Vector2(398, -36)
+script = ExtResource("7_cax0e")
+width = 300
+metadata/_custom_type_script = "uid://qnyx38i8kqa4"
+
+[node name="Wall" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall"]
+position = Vector2(-176, -98.25)
+shape = SubResource("RectangleShape2D_w1m3v")
+
+[node name="ColorRect" type="ColorRect" parent="Wall"]
+offset_left = -192.0
+offset_top = -310.0
+offset_right = -160.0
+offset_bottom = 115.0
+
+[node name="Pin" parent="." instance=ExtResource("7_5n5v5")]
+position = Vector2(-94, 50)
+rad = 30.0
+
+[node name="Pin2" parent="." instance=ExtResource("7_5n5v5")]
+position = Vector2(129, 91)
+rad = 30.0
+
+[node name="Pin3" parent="." instance=ExtResource("7_5n5v5")]
+position = Vector2(151, -157)
+rad = 30.0
+
+[node name="Platform" type="Node2D" parent="."]
+position = Vector2(-183, 226)
+script = ExtResource("7_cax0e")
+width = 200
+metadata/_custom_type_script = "uid://qnyx38i8kqa4"
+
+[node name="Rope" type="Node2D" parent="."]
+script = ExtResource("8_vot37")
+length = 400.0
+metadata/_custom_type_script = "uid://cjx88jgh8jrrr"
+
+[node name="Rope2" type="Node2D" parent="."]
+position = Vector2(-58, -166)
+script = ExtResource("8_vot37")
+length = 300.0
+metadata/_custom_type_script = "uid://cjx88jgh8jrrr"
