@@ -1,16 +1,26 @@
-[gd_scene load_steps=8 format=3 uid="uid://tepqh7drootl"]
+[gd_scene load_steps=13 format=3 uid="uid://tepqh7drootl"]
 
-[ext_resource type="Script" uid="uid://rjyscsj8rw6v" path="res://levels/scripts/level1.gd" id="1_o7xhg"]
+[ext_resource type="Script" uid="uid://sxcfwnq44fo0" path="res://levels/scripts/level2.gd" id="1_o7xhg"]
 [ext_resource type="PackedScene" uid="uid://f34fh3uf4tdh" path="res://scenes/gameplay.tscn" id="2_8xtmg"]
 [ext_resource type="Script" uid="uid://blrfdsvksug4j" path="res://scripts/shifter.gd" id="3_kagfc"]
 [ext_resource type="PackedScene" uid="uid://du2bljn2puxyg" path="res://scenes/key.tscn" id="4_dgll1"]
 [ext_resource type="PackedScene" uid="uid://dgmcxtv2ak4js" path="res://scenes/goal.tscn" id="5_demmj"]
 [ext_resource type="Script" uid="uid://cp44tbsv6bpu3" path="res://scripts/bouncer.gd" id="6_ifi2h"]
+[ext_resource type="Script" uid="uid://qnyx38i8kqa4" path="res://scripts/platform.gd" id="7_8xtmg"]
+[ext_resource type="PackedScene" uid="uid://fkyifsa2v16m" path="res://scenes/box.tscn" id="8_kagfc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q64m3"]
 size = Vector2(1175, 112.5)
 
-[node name="Level1" type="Node2D"]
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_kagfc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8xtmg"]
+size = Vector2(252.25, 253)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kagfc"]
+size = Vector2(108, 114)
+
+[node name="Level2" type="Node2D"]
 script = ExtResource("1_o7xhg")
 
 [node name="Gameplay" parent="." instance=ExtResource("2_8xtmg")]
@@ -19,7 +29,7 @@ script = ExtResource("1_o7xhg")
 position = Vector2(-530, -288)
 
 [node name="br" type="Node2D" parent="."]
-position = Vector2(-367, -189)
+position = Vector2(-368, -210)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="."]
 
@@ -32,9 +42,10 @@ offset_left = -587.0
 offset_top = 275.0
 offset_right = 590.0
 offset_bottom = 387.0
+metadata/_edit_use_anchors_ = true
 
 [node name="Shifter" type="Node2D" parent="."]
-position = Vector2(-195, 225)
+position = Vector2(104, 218)
 script = ExtResource("3_kagfc")
 width = 600.0
 pivdist = 35.0
@@ -42,66 +53,58 @@ pivthick = 20.0
 metadata/_custom_type_script = "uid://blrfdsvksug4j"
 
 [node name="Key" parent="." instance=ExtResource("4_dgll1")]
+position = Vector2(-349, 18)
+physics_material_override = SubResource("PhysicsMaterial_kagfc")
+gravity_scale = 0.5
 
 [node name="Goal" parent="." instance=ExtResource("5_demmj")]
 position = Vector2(460, -196)
 
 [node name="Bouncer" type="Node2D" parent="."]
-position = Vector2(258, 156)
+position = Vector2(158, 47)
 script = ExtResource("6_ifi2h")
-anchor = Vector2(200, -70)
+anchor = Vector2(200, -80)
 metadata/_custom_type_script = "uid://cp44tbsv6bpu3"
 
-[node name="Text" type="Node2D" parent="."]
+[node name="StaticBody2D2" type="StaticBody2D" parent="."]
 
-[node name="Label" type="Label" parent="Text"]
-offset_left = -318.0
-offset_top = -268.0
-offset_right = 370.0
-offset_bottom = -171.0
-theme_override_font_sizes/font_size = 30
-text = "At the top right, you'll find your inventory.
-Drag items from it and place them to help you."
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
+position = Vector2(-332.125, 182)
+shape = SubResource("RectangleShape2D_8xtmg")
 
-[node name="Label2" type="Label" parent="Text"]
-offset_left = -539.0
-offset_top = -87.0
-offset_right = -143.0
-offset_bottom = 45.0
-theme_override_font_sizes/font_size = 30
-text = "Press start when you're 
-ready to test. Press restart 
-to return to edit mode."
+[node name="ColorRect" type="ColorRect" parent="StaticBody2D2"]
+offset_left = -457.0
+offset_top = 55.0
+offset_right = -206.0
+offset_bottom = 314.0
 
-[node name="Label3" type="Label" parent="Text"]
-offset_left = 373.0
-offset_top = -55.0
-offset_right = 1551.0
-offset_bottom = 42.0
-theme_override_font_sizes/font_size = 30
-text = "Use WASD/Arrow keys to scroll so you can see more of the map, like this message!"
+[node name="Platform" type="Node2D" parent="."]
+position = Vector2(-384, -61)
+script = ExtResource("7_8xtmg")
+width = 200
+initialrot = -1.3089969389957472
+metadata/_custom_type_script = "uid://qnyx38i8kqa4"
 
-[node name="Label4" type="Label" parent="Text"]
-offset_left = -499.0
-offset_top = 65.0
-offset_right = 130.0
-offset_bottom = 162.0
-theme_override_font_sizes/font_size = 30
-text = "Once you've started, the only thing you can
-do is shift this platform by pressing space."
+[node name="RigidBody2D" parent="." instance=ExtResource("8_kagfc")]
+position = Vector2(-156, 145)
+mass = 0.2
+width = 50
+height = 50
 
-[node name="Label5" type="Label" parent="Text"]
-offset_left = -304.0
-offset_top = -273.0
-offset_right = 325.0
-offset_bottom = -223.0
-theme_override_font_sizes/font_size = 30
-text = "Your goal: Help Mr. Log retrieve his keys"
+[node name="Bouncer2" type="Node2D" parent="."]
+position = Vector2(105, -34)
+script = ExtResource("6_ifi2h")
+anchor = Vector2(200, -80)
+metadata/_custom_type_script = "uid://cp44tbsv6bpu3"
 
-[node name="goodluck" type="Label" parent="."]
-offset_left = -163.0
-offset_top = -48.0
-offset_right = 158.0
-offset_bottom = 35.0
-theme_override_font_sizes/font_size = 60
-text = "Good Luck!"
+[node name="StaticBody2D3" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3"]
+position = Vector2(476, 225)
+shape = SubResource("RectangleShape2D_kagfc")
+
+[node name="ColorRect" type="ColorRect" parent="StaticBody2D3"]
+offset_left = 421.0
+offset_top = 168.0
+offset_right = 530.0
+offset_bottom = 286.0

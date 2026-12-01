@@ -1,5 +1,4 @@
 @tool
-
 extends Node2D
 
 class_name Platform
@@ -12,6 +11,12 @@ class_name Platform
 	set(val):
 		height = val
 		update()
+@export_range(-360.0, 360.0, 0.1, "radians_as_degrees") var initialrot: float = 0.0:
+	set(val):
+		initialrot = val
+		update()
+
+@export var mass = 1
 
 var pivot
 var collisionshape
@@ -19,6 +24,7 @@ var colorrect
 var rigidbody
 var dummystatic
 var a2d
+var a2d_rect
 
 var startpos
 var startclick
@@ -26,20 +32,24 @@ var startrot
 var piv
 
 func _ready():
-	
 	rigidbody = RigidBody2D.new()
 	rigidbody.freeze_mode = RigidBody2D.FREEZE_MODE_STATIC
 	dummystatic = StaticBody2D.new()
 	add_child(rigidbody)
+	rigidbody.rotation = initialrot
+	rigidbody.mass = mass
 	add_child(dummystatic)
+
 	collisionshape = CollisionShape2D.new()
 	collisionshape.shape = RectangleShape2D.new()
 	collisionshape.shape.size = Vector2(width, height)
+
 	colorrect = ColorRect.new()
 	colorrect.position = -0.5 * Vector2(width, height)
 	colorrect.size = Vector2(width, height)
 	var script = GDScript.new()
 	script.source_code = """
+@tool
 extends ColorRect
 func _draw():
 	var height = get_parent().get_parent().height
@@ -47,27 +57,31 @@ func _draw():
 	"""
 	script.reload()
 	colorrect.set_script(script)
+
 	rigidbody.add_child(collisionshape)
 	rigidbody.add_child(colorrect)
+
 	pivot = PinJoint2D.new()
 	add_child(pivot)
 	pivot.node_a = pivot.get_path_to(rigidbody)
 	pivot.node_b = pivot.get_path_to(dummystatic)
-	
-	var rigidbodyscript = GDScript.new()
-	rigidbodyscript.source_code = Globals.noforcefrozen
-	rigidbodyscript.reload()
-	rigidbody.set_script(rigidbodyscript)
-	
+
+	if not Engine.is_editor_hint():
+		var rigidbodyscript = GDScript.new()
+		rigidbodyscript.source_code = Globals.noforcefrozen
+		rigidbodyscript.reload()
+		rigidbody.set_script(rigidbodyscript)
+
 	a2d = Area2D.new()
-	add_child(a2d)
-	var a2d_rect = CollisionShape2D.new()
+	rigidbody.add_child(a2d)
+	a2d_rect = CollisionShape2D.new()
 	a2d_rect.shape = RectangleShape2D.new()
 	a2d_rect.shape.size = Vector2(width, height)
 	a2d.add_child(a2d_rect)
 
+	colorrect.queue_redraw()
 	queue_redraw()
-	
+
 	if Engine.is_editor_hint():
 		set_physics_process(false)
 		set_process_input(false)
@@ -76,7 +90,7 @@ func _draw():
 		set_physics_process(true)
 		set_process_input(true)
 		set_process(true)
-	
+
 func _process(dt):
 	if Engine.is_editor_hint():
 		set_physics_process(false)
@@ -84,17 +98,20 @@ func _process(dt):
 		set_process(false)
 		return
 	colorrect.queue_redraw()
-	
+
 func update():
 	if not is_node_ready():
 		return
-	
+
+	rigidbody.rotation = initialrot
 	collisionshape.shape.size = Vector2(width, height)
+	a2d_rect.shape.size = Vector2(width, height)
 	colorrect.position = -0.5 * Vector2(width, height)
 	colorrect.size = Vector2(width, height)
-	
+
+	colorrect.queue_redraw()
 	queue_redraw()
-	
+
 func process_click(clickloc):
 	if (clickloc - global_position).length() < width * 0.25:
 		startpos = global_position
@@ -113,7 +130,7 @@ func process_click(clickloc):
 			return true
 		else:
 			return false
-			
+
 func mouseupdate(loc):
 	if piv:
 		var curdiff = loc - global_position
@@ -127,7 +144,7 @@ func mouseupdate(loc):
 		modulate = Color(1.0, 1.0, 1.0)
 	else:
 		modulate = Color(1.0, 0.6, 0.6)
-	
+
 func release():
 	if not valid_pos():
 		global_position = startpos
@@ -136,7 +153,7 @@ func release():
 	startpos = null
 	startclick = null
 	startrot = null
-	
+
 func is_point_in_collision_shape(global_pt: Vector2, col_shape: CollisionShape2D) -> bool:
 	if col_shape.disabled or col_shape.shape == null:
 		return false
@@ -157,13 +174,13 @@ func is_point_in_collision_shape(global_pt: Vector2, col_shape: CollisionShape2D
 		if hit.collider == parent and hit.shape == col_shape.get_index():
 			return true
 	return false
-	
+
 func freeze_body():
 	rigidbody.freeze = true
-	
+
 func unfreeze():
 	rigidbody.freeze = false
-	
+
 func get_bound_rect():
 	var unit = Vector2(cos(rotation), sin(rotation))
 	var p1 = Vector2.ZERO - 0.5 * (width + height) * unit
@@ -178,7 +195,7 @@ func get_bound_rect():
 	else:
 		minx = p1.x
 		maxx = p2.x
-	if p1.y > p1.y:
+	if p1.y > p2.y:
 		miny = p2.y
 		maxy = p1.y
 	else:
@@ -201,16 +218,16 @@ func valid_pos(ropes = null, bouncers = null):
 			return false
 	var bodies = a2d.get_overlapping_bodies()
 	return len(bodies) < 2
-	
+
 func disable_collision():
 	rigidbody.collision_layer = 0
 
 func enable_collision():
 	rigidbody.collision_layer = 1
-	
+
 func get_rigid_body():
 	return rigidbody
-	
+
 func zero_vels():
 	rigidbody.linear_velocity = Vector2.ZERO
 	rigidbody.angular_velocity = 0.0
