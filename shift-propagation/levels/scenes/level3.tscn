@@ -11,6 +11,12 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q64m3"]
 size = Vector2(1175, 112.5)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0l1ja"]
+size = Vector2(79, 297)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w3f8j"]
+size = Vector2(48, 259)
+
 [node name="Level3" type="Node2D" unique_id=1485274292]
 script = ExtResource("1_m2qrw")
 
@@ -34,6 +40,30 @@ offset_top = 275.0
 offset_right = 590.0
 offset_bottom = 387.0
 
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1226745955]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=477596970]
+position = Vector2(-547.5, 126.5)
+shape = SubResource("RectangleShape2D_0l1ja")
+
+[node name="ColorRect" type="ColorRect" parent="StaticBody2D2" unique_id=1676146948]
+offset_left = -587.0
+offset_top = -22.0
+offset_right = -508.0
+offset_bottom = 275.0
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=159492907]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3" unique_id=1741488569]
+position = Vector2(566, 145.5)
+shape = SubResource("RectangleShape2D_w3f8j")
+
+[node name="ColorRect" type="ColorRect" parent="StaticBody2D3" unique_id=1128600777]
+offset_left = 542.0
+offset_top = 16.0
+offset_right = 590.0
+offset_bottom = 275.0
+
 [node name="Shifter" type="Node2D" parent="." unique_id=216982345]
 position = Vector2(229, 70)
 rotation = -0.5754068
@@ -41,6 +71,7 @@ script = ExtResource("3_m6r0u")
 width = 300.0
 height = 10.0
 pivdist = 17.5
+mass = null
 metadata/_custom_type_script = "uid://blrfdsvksug4j"
 
 [node name="Shifter2" type="Node2D" parent="." unique_id=1337856269]
@@ -49,6 +80,7 @@ script = ExtResource("3_m6r0u")
 width = 500.0
 pivdist = 35.0
 pivthick = 20.0
+mass = null
 metadata/_custom_type_script = "uid://blrfdsvksug4j"
 
 [node name="Bouncer" type="Node2D" parent="." unique_id=684224435]
@@ -67,5 +99,5 @@ position = Vector2(-580, -206)
 [node name="Rope" type="Node2D" parent="." unique_id=549268237]
 position = Vector2(-130, -368)
 script = ExtResource("7_1ry2v")
-length = 1000.0
+length = 500.0
 metadata/_custom_type_script = "uid://cjx88jgh8jrrr"

@@ -27,7 +27,7 @@ func _process(dt):
 	t += dt
 	if t > 1.5 and first:
 		$Gameplay/Camera2D.show()
-		#$Gameplay/Camera2D.input_disabled = false
+		$Gameplay/Camera2D.input_disabled = false
 		first = false
 	if not first and not done:
 		if $Goal/Area2D.overlaps_area($Key/Area2D):
