@@ -51,3 +51,57 @@ position = Vector2(258, 156)
 script = ExtResource("6_q64m3")
 anchor = Vector2(200, -70)
 metadata/_custom_type_script = "uid://cp44tbsv6bpu3"
+
+[node name="Text" type="Node2D" parent="."]
+
+[node name="Label" type="Label" parent="Text"]
+offset_left = -318.0
+offset_top = -268.0
+offset_right = 370.0
+offset_bottom = -171.0
+theme_override_font_sizes/font_size = 30
+text = "At the top right, you'll find your inventory.
+Drag items from it and place them to help you."
+
+[node name="Label2" type="Label" parent="Text"]
+offset_left = -539.0
+offset_top = -87.0
+offset_right = -143.0
+offset_bottom = 45.0
+theme_override_font_sizes/font_size = 30
+text = "Press start when you're 
+ready to test. Press restart 
+to return to edit mode."
+
+[node name="Label3" type="Label" parent="Text"]
+offset_left = 373.0
+offset_top = -55.0
+offset_right = 1551.0
+offset_bottom = 42.0
+theme_override_font_sizes/font_size = 30
+text = "Use WASD/Arrow keys to scroll so you can see more of the map, like this message!"
+
+[node name="Label4" type="Label" parent="Text"]
+offset_left = -499.0
+offset_top = 65.0
+offset_right = 130.0
+offset_bottom = 162.0
+theme_override_font_sizes/font_size = 30
+text = "Once you've started, the only thing you can
+do is shift this platform by pressing space."
+
+[node name="Label5" type="Label" parent="Text"]
+offset_left = -304.0
+offset_top = -273.0
+offset_right = 325.0
+offset_bottom = -223.0
+theme_override_font_sizes/font_size = 30
+text = "Your goal: Help Mr. Log retrieve his keys"
+
+[node name="goodluck" type="Label" parent="."]
+offset_left = -163.0
+offset_top = -48.0
+offset_right = 158.0
+offset_bottom = 35.0
+theme_override_font_sizes/font_size = 60
+text = "Good Luck!"

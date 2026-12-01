@@ -10,6 +10,12 @@ func _ready():
 	$Gameplay.set_inventory_rect($tl.position, $br.position)
 	$Gameplay.set_inventory_rc(1, 1)
 	$Gameplay.add_to_inventory($Bouncer)
+	var goodluck = $goodluck
+	remove_child(goodluck)
+	$Gameplay/Camera2D.add_child(goodluck)
+	goodluck.modulate = Color(1.0, 1.0, 1.0, 0.0)
+	for i in $Text.get_children():
+		i.modulate = Color(1.0, 1.0, 1.0, 0.0)
 	await get_tree().process_frame
 	await get_tree().process_frame
 	await get_tree().process_frame
@@ -17,11 +23,28 @@ func _ready():
 	$Gameplay/Camera2D.hide()
 	$Gameplay/Camera2D.input_disabled = true
 	
+	
 func _process(dt):
 	t += dt
-	if t > 2.0 and first:
+	if t > 1.5 and t < 2:
+		$Text/Label5.modulate = Color(1.0, 1.0, 1.0, 2*(t-1.5))
+	elif t > 4 and t < 4.5:
+		$Text/Label5.modulate = Color(1.0, 1.0, 1.0, 1-2*(t - 4))
+	elif t > 4.5 and t < 5.5:
+		$Text/Label5.modulate = Color(1.0, 1.0, 1.0, 0.0)
+		$Text/Label.modulate = Color(1.0, 1.0, 1.0, 2*(t-4.5))
+	elif t > 8.5 and t < 9:
+		$Text/Label.modulate = Color(1.0, 1.0, 1.0, 1-2*(t-8.5))
+	elif t > 9 and t < 9.5:		
+		$Text/Label.modulate = Color(1.0, 1.0, 1.0, 0.0)
+		$Text/Label2.modulate = Color(1.0, 1.0, 1.0, 2*(t-9))
+	elif t > 11 and t < 11.5:
+		$Text/Label4.modulate = Color(1.0, 1.0, 1.0, 2*(t-11))
+	
+	
+	if t > 4.5 and first:
 		$Gameplay/Camera2D.show()
-		$Gameplay/Camera2D.input_disabled = false
+		#$Gameplay/Camera2D.input_disabled = false
 		first = false
 	if not first and not done:
 		if $Goal/Area2D.overlaps_area($Key/Area2D):

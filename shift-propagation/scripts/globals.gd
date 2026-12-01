@@ -50,3 +50,10 @@ func add_constant_torque(torque: float) -> void:
 		return
 	super.add_constant_torque(torque)
 '''
+
+func _ready() -> void:
+	get_tree().node_added.connect(_on_node_added)
+
+func _on_node_added(node: Node) -> void:
+	if node is ColorRect:
+		node.mouse_filter = Control.MOUSE_FILTER_IGNORE
