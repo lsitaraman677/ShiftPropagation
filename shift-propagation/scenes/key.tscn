@@ -1,28 +1,31 @@
 [gd_scene load_steps=5 format=3 uid="uid://du2bljn2puxyg"]
 
-[ext_resource type="Script" path="res://scripts/key.gd" id="1_fttkb"]
+[ext_resource type="Script" uid="uid://chpl5lopjkxf5" path="res://scripts/key.gd" id="1_fttkb"]
 [ext_resource type="Texture2D" uid="uid://bmgl6y4oe62x8" path="res://assets/key_Shift-removebg-preview.png" id="2_fttkb"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fttkb"]
 resource_local_to_scene = true
-radius = 15.0
-height = 36.0
+radius = 27.0
+height = 70.0
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_k4l57"]
-resource_local_to_scene = true
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wy8tx"]
+radius = 27.0
+height = 70.0
 
 [node name="Key" type="RigidBody2D"]
 mass = 0.1
 script = ExtResource("1_fttkb")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-scale = Vector2(0.2265625, 0.2265625)
+scale = Vector2(0.16704468, 0.2265625)
 texture = ExtResource("2_fttkb")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_fttkb")
 
 [node name="Area2D" type="Area2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
-shape = SubResource("CircleShape2D_k4l57")
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_wy8tx")
