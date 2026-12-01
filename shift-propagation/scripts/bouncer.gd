@@ -8,6 +8,10 @@ var curpoints := PackedVector2Array()
 var prevpoints := PackedVector2Array()
 var paused := false
 
+# True once unfreeze() has been called (start button pressed).
+# While true, the bouncer never turns red.
+var sim_running := false
+
 var startclickloc: Vector2
 var startpos: Vector2
 
@@ -22,7 +26,13 @@ var anchoridx: int = 0
 
 var stretch = 0.5
 
-var col = Color(0.0, 0.0, 0.0)
+const COL_NORMAL := Color(0.0, 0.0, 0.0)
+const COL_INTERSECT := Color(0.8, 0.0, 0.0)
+
+var col = COL_NORMAL
+
+# Turn red whenever the bouncer overlaps another body (before the sim starts)
+@export var highlight_overlap: bool = true
 
 @export var numpoints: int = 30:
 	set(value):
@@ -100,9 +110,23 @@ func _rebuild_preview() -> void:
 
 func unfreeze() -> void:
 	paused = false
+	sim_running = true
+	# Never red once the simulation has started
+	if col != COL_NORMAL:
+		col = COL_NORMAL
+		queue_redraw()
 
 func freeze_body() -> void:
 	paused = true
+	sim_running = false
+
+func _update_color() -> void:
+	var new_col: Color = COL_NORMAL
+	if highlight_overlap and not sim_running and a2d != null and not valid_pos():
+		new_col = COL_INTERSECT
+	if new_col != col:
+		col = new_col
+		queue_redraw()
 
 func _physics_process(dt: float) -> void:
 	if Engine.is_editor_hint():
@@ -165,6 +189,7 @@ func _physics_process(dt: float) -> void:
 		
 		prevpoints = before_update
 	
+	_update_color()
 	queue_redraw()
 
 
@@ -203,10 +228,7 @@ func mouseupdate(loc: Vector2) -> void:
 		position = startpos + loc - startclickloc
 	elif anchoridx == 2:
 		anchor = startpos + loc - startclickloc
-	if valid_pos():
-		col = Color(0.0, 0.0, 0.0)
-	else:
-		col = Color(0.3, 0, 0)
+	_update_color()
 		
 func release():
 	if not valid_pos():
@@ -215,7 +237,8 @@ func release():
 		elif anchoridx == 2:
 			anchor = startpos
 	anchoridx = 0
-	col = Color(0.0, 0.0, 0.0)
+	col = COL_NORMAL
+	queue_redraw()
 	
 func get_bound_rect():
 	var minx
